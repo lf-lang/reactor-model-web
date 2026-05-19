@@ -13,7 +13,8 @@ const SG_HOME_URL = 'https://sbgaia.github.io/';
 ---
 
 <Layout title="ReCPS Workshop at DATE 2026 — Reactor Model of Computation">
-	<main class="page">
+	<main class="page-background">
+		<div class="page">
 		<p class="back-link"><a href="/events/">← Events</a></p>
 		<section class="hero event-hero">
 			<span class="event-badge upcoming">Upcoming Event</span>
@@ -301,6 +302,7 @@ const SG_HOME_URL = 'https://sbgaia.github.io/';
 				<a href={LF_RESEARCH_URL} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Research Publications</a>
 			</div>
 		</section>
+		</div>
 	</main>
 
 	<style>
@@ -579,6 +581,9 @@ const SG_HOME_URL = 'https://sbgaia.github.io/';
 		@media (prefers-color-scheme: dark) {
 			.page {
 				color: #e5e7eb;
+			}
+
+			.page-background {
 				background: radial-gradient(circle at top, #1f2937 0, #020617 55%);
 			}
 
