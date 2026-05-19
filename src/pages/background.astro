@@ -61,6 +61,35 @@ const LF_RESEARCH_URL = 'https://lf-lang.org/research';
 				</p>
 
 				<h3>Reactors and reactions</h3>
+				<figure class="diagram">
+					<svg viewBox="0 0 420 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diag-a-title">
+						<title id="diag-a-title">A reactor with input ports, output ports, and reactions inside.</title>
+						<defs>
+							<marker id="arrow-a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
+								<path d="M0,0 L10,5 L0,10 z" fill="var(--d-stroke)" />
+							</marker>
+						</defs>
+						<rect x="70" y="40" width="280" height="140" rx="8" fill="none" stroke="var(--d-stroke)" stroke-width="1.5" />
+						<text x="210" y="32" text-anchor="middle" font-size="13" font-style="italic" fill="var(--d-text)">Reactor</text>
+						<polygon points="145,62 255,62 275,82 255,102 145,102" fill="none" stroke="var(--d-stroke)" stroke-width="1.5" />
+						<text x="200" y="86" text-anchor="middle" font-size="11" fill="var(--d-text)">reaction 1</text>
+						<polygon points="145,118 255,118 275,138 255,158 145,158" fill="none" stroke="var(--d-stroke)" stroke-width="1.5" />
+						<text x="200" y="142" text-anchor="middle" font-size="11" fill="var(--d-text)">reaction 2</text>
+						<polygon points="60,76 60,88 76,82" fill="var(--d-accent)" />
+						<text x="54" y="86" text-anchor="end" font-size="10" fill="var(--d-text)">in1</text>
+						<polygon points="60,132 60,144 76,138" fill="var(--d-accent)" />
+						<text x="54" y="142" text-anchor="end" font-size="10" fill="var(--d-text)">in2</text>
+						<polygon points="344,76 344,88 360,82" fill="var(--d-accent)" />
+						<text x="366" y="86" text-anchor="start" font-size="10" fill="var(--d-text)">out1</text>
+						<polygon points="344,132 344,144 360,138" fill="var(--d-accent)" />
+						<text x="366" y="142" text-anchor="start" font-size="10" fill="var(--d-text)">out2</text>
+						<line x1="78" y1="82" x2="145" y2="82" stroke="var(--d-stroke)" stroke-width="1.2" stroke-dasharray="2,3" />
+						<line x1="78" y1="138" x2="145" y2="138" stroke="var(--d-stroke)" stroke-width="1.2" stroke-dasharray="2,3" />
+						<line x1="275" y1="82" x2="344" y2="82" stroke="var(--d-stroke)" stroke-width="1.2" stroke-dasharray="2,3" />
+						<line x1="275" y1="138" x2="344" y2="138" stroke="var(--d-stroke)" stroke-width="1.2" stroke-dasharray="2,3" />
+					</svg>
+					<figcaption>A reactor encapsulates reactions and state, communicating with its surroundings only through ports.</figcaption>
+				</figure>
 				<p>
 					Reactors do not share memory
 					and do not call each other directly; they communicate only by sending values
@@ -71,6 +100,68 @@ const LF_RESEARCH_URL = 'https://lf-lang.org/research';
 				</p>
 
 				<h3>Logical time</h3>
+				<figure class="diagram wide">
+					<svg viewBox="0 0 720 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diag-b-title">
+						<title id="diag-b-title">Logical time tags fix event order; physical times of the same events may vary. Deadlines bound allowed lag.</title>
+						<defs>
+							<marker id="arrow-b" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="6" orient="auto">
+								<path d="M0,0 L10,5 L0,10 z" fill="var(--d-muted)" />
+							</marker>
+							<pattern id="hatch-late" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(45)">
+								<line x1="0" y1="0" x2="0" y2="8" stroke="var(--d-muted)" stroke-width="1.2" />
+							</pattern>
+						</defs>
+						<text x="20" y="30" font-size="12" font-style="italic" fill="var(--d-text)">Logical time (tags)</text>
+						<rect x="600" y="80" width="30" height="100" fill="url(#hatch-late)" />
+						<line x1="80" y1="80" x2="700" y2="80" stroke="var(--d-muted)" stroke-width="1" marker-end="url(#arrow-b)" />
+						<line x1="120" y1="65" x2="120" y2="95" stroke="var(--d-muted)" stroke-width="0.5" stroke-dasharray="2,2" />
+						<line x1="210" y1="55" x2="210" y2="105" stroke="var(--d-muted)" stroke-width="0.5" stroke-dasharray="2,2" />
+						<line x1="390" y1="65" x2="390" y2="95" stroke="var(--d-muted)" stroke-width="0.5" stroke-dasharray="2,2" />
+						<line x1="570" y1="65" x2="570" y2="95" stroke="var(--d-muted)" stroke-width="0.5" stroke-dasharray="2,2" />
+						<text x="120" y="120" text-anchor="middle" font-size="10" fill="var(--d-muted)">t = 0</text>
+						<text x="210" y="120" text-anchor="middle" font-size="10" fill="var(--d-muted)">t = 3μs</text>
+						<text x="390" y="120" text-anchor="middle" font-size="10" fill="var(--d-muted)">t = 9μs</text>
+						<text x="570" y="120" text-anchor="middle" font-size="10" fill="var(--d-muted)">t = 15μs</text>
+						<circle cx="120" cy="80" r="6" fill="var(--d-accent)" />
+						<text x="120" y="55" text-anchor="middle" font-size="10" fill="var(--d-text)">e₁</text>
+						<circle cx="210" cy="68" r="6" fill="var(--d-accent)" />
+						<text x="195" y="71" text-anchor="end" font-size="10" fill="var(--d-text)">e₂</text>
+						<circle cx="210" cy="92" r="6" fill="var(--d-accent)" />
+						<text x="225" y="96" text-anchor="start" font-size="10" fill="var(--d-text)">e₃</text>
+						<circle cx="390" cy="80" r="6" fill="var(--d-accent)" />
+						<text x="390" y="55" text-anchor="middle" font-size="10" fill="var(--d-text)">e₄</text>
+						<circle cx="570" cy="80" r="6" fill="var(--d-accent)" />
+						<text x="570" y="55" text-anchor="middle" font-size="10" fill="var(--d-text)">e₅</text>
+						<line x1="120" y1="86" x2="120" y2="174" stroke="var(--d-muted)" stroke-width="0.5" stroke-dasharray="3,3" />
+						<line x1="210" y1="74" x2="240" y2="174" stroke="var(--d-muted)" stroke-width="0.5" stroke-dasharray="3,3" />
+						<line x1="210" y1="98" x2="300" y2="174" stroke="var(--d-muted)" stroke-width="0.5" stroke-dasharray="3,3" />
+						<line x1="390" y1="86" x2="450" y2="174" stroke="var(--d-muted)" stroke-width="0.5" stroke-dasharray="3,3" />
+						<line x1="570" y1="86" x2="630" y2="174" stroke="var(--d-muted)" stroke-width="0.5" stroke-dasharray="3,3" />
+						<line x1="80" y1="180" x2="700" y2="180" stroke="var(--d-muted)" stroke-width="1" marker-end="url(#arrow-b)" />
+						<rect x="210" y="177" width="90" height="6" fill="#fb923c" rx="1" />
+						<rect x="390" y="177" width="60" height="6" fill="#fdba74" rx="1" />
+						<rect x="210" y="177" width="30" height="6" fill="#fed7aa" rx="1" />
+						<rect x="570" y="177" width="60" height="6" fill="#f87171" rx="1" />
+						<line x1="600" y1="70" x2="600" y2="190" stroke="#dc2626" stroke-width="2.5" />
+						<text x="600" y="62" text-anchor="middle" font-size="9" font-style="italic" fill="#dc2626">deadline</text>
+						<circle cx="120" cy="180" r="6" fill="var(--d-accent)" />
+						<text x="120" y="200" text-anchor="middle" font-size="10" fill="var(--d-text)">e₁</text>
+						<circle cx="240" cy="180" r="6" fill="var(--d-accent)" />
+						<text x="240" y="200" text-anchor="middle" font-size="10" fill="var(--d-text)">e₂</text>
+						<text x="240" y="215" text-anchor="middle" font-size="9" fill="var(--d-muted)">lag = 1μs</text>
+						<circle cx="300" cy="180" r="6" fill="var(--d-accent)" />
+						<text x="300" y="200" text-anchor="middle" font-size="10" fill="var(--d-text)">e₃</text>
+						<text x="300" y="215" text-anchor="middle" font-size="9" fill="var(--d-muted)">lag = 3μs</text>
+						<circle cx="450" cy="180" r="6" fill="var(--d-accent)" />
+						<text x="450" y="200" text-anchor="middle" font-size="10" fill="var(--d-text)">e₄</text>
+						<text x="450" y="215" text-anchor="middle" font-size="9" fill="var(--d-muted)">lag = 2μs</text>
+						<circle cx="630" cy="180" r="6" fill="var(--d-accent)" />
+						<text x="630" y="200" text-anchor="middle" font-size="10" fill="var(--d-text)">e₅</text>
+						<text x="630" y="215" text-anchor="middle" font-size="9" fill="var(--d-muted)">lag = 2μs</text>
+						<text x="20" y="250" font-size="12" font-style="italic" fill="var(--d-text)">Physical time (wall clock)</text>
+					</svg>
+					<figcaption>Two events with the same tag (e₂ and e₃) are simultaneous in logical time but may be observed at different wall-clock times. Lag is measurable; deadline misses are detectable.</figcaption>
+				</figure>
 				<p>
 					Every event carries
 					a tag that represents the event's place in the program's causal order, not just the
@@ -84,6 +175,29 @@ const LF_RESEARCH_URL = 'https://lf-lang.org/research';
 				</p>
 
 				<h3>Composition</h3>
+				<figure class="diagram">
+					<svg viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diag-c-title">
+						<title id="diag-c-title">A parent reactor contains two child reactors with their ports wired together.</title>
+						<rect x="40" y="50" width="440" height="190" rx="10" fill="none" stroke="var(--d-stroke)" stroke-width="1.5" />
+						<text x="260" y="42" text-anchor="middle" font-size="13" font-style="italic" fill="var(--d-text)">Parent reactor</text>
+						<rect x="100" y="105" width="140" height="80" rx="6" fill="none" stroke="var(--d-stroke)" stroke-width="1.5" />
+						<text x="170" y="150" text-anchor="middle" font-size="13" font-style="italic" fill="var(--d-text)">A</text>
+						<rect x="280" y="105" width="140" height="80" rx="6" fill="none" stroke="var(--d-stroke)" stroke-width="1.5" />
+						<text x="350" y="150" text-anchor="middle" font-size="13" font-style="italic" fill="var(--d-text)">B</text>
+						<polygon points="30,139 30,151 46,145" fill="var(--d-accent)" />
+						<text x="22" y="149" text-anchor="end" font-size="10" fill="var(--d-text)">in</text>
+						<polygon points="474,139 474,151 490,145" fill="var(--d-accent)" />
+						<text x="498" y="149" text-anchor="start" font-size="10" fill="var(--d-text)">out</text>
+						<polygon points="94,140 94,150 104,145" fill="var(--d-accent)" />
+						<polygon points="236,140 236,150 246,145" fill="var(--d-accent)" />
+						<polygon points="274,140 274,150 284,145" fill="var(--d-accent)" />
+						<polygon points="414,140 414,150 424,145" fill="var(--d-accent)" />
+						<line x1="48" y1="145" x2="92" y2="145" stroke="var(--d-stroke)" stroke-width="1.5" />
+						<line x1="248" y1="145" x2="272" y2="145" stroke="var(--d-stroke)" stroke-width="1.5" />
+						<line x1="426" y1="145" x2="472" y2="145" stroke="var(--d-stroke)" stroke-width="1.5" />
+					</svg>
+					<figcaption>A reactor's ports can be wired to its children's ports, and children's ports to one another.</figcaption>
+				</figure>
 				<p>
 					Reactors compose. A reactor can contain other reactors, with
 					their ports wired together, forming a hierarchy that mirrors the structure of
@@ -96,7 +210,7 @@ const LF_RESEARCH_URL = 'https://lf-lang.org/research';
 				<p>
 					The guarantees of the model shift the responsibility for managing concurrency
 					and timing from the engineer to the runtime, making reactor programs
-					reproducible by construction and easier to test, debug, and verify.
+					reproducible by construction and easier to understand, test, and verify.
 				</p>
 				<p>
 					The model also makes the relationship between <em>logical time</em> (when things
@@ -234,6 +348,35 @@ const LF_RESEARCH_URL = 'https://lf-lang.org/research';
 			margin-top: 0.5rem;
 		}
 
+		.diagram {
+			--d-stroke: #374151;
+			--d-accent: #4338ca;
+			--d-text: #1f2937;
+			--d-muted: #9ca3af;
+			--d-caption: #6b7280;
+			margin: 1.75rem auto;
+		}
+
+		.diagram svg {
+			display: block;
+			max-width: 100%;
+			width: 600px;
+			height: auto;
+			margin: 0 auto;
+		}
+
+		.diagram.wide svg {
+			width: 720px;
+		}
+
+		.diagram figcaption {
+			margin-top: 0.5rem;
+			font-size: 0.9rem;
+			color: var(--d-caption);
+			text-align: center;
+			font-style: italic;
+		}
+
 		@media (prefers-color-scheme: dark) {
 			.page {
 				color: #e5e7eb;
@@ -251,6 +394,13 @@ const LF_RESEARCH_URL = 'https://lf-lang.org/research';
 			}
 			.prose a:hover {
 				color: #c7d2fe;
+			}
+			.diagram {
+				--d-stroke: #d1d5db;
+				--d-accent: #a5b4fc;
+				--d-text: #f3f4f6;
+				--d-muted: #6b7280;
+				--d-caption: #9ca3af;
 			}
 		}
 	</style>
