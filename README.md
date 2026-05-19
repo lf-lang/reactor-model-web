@@ -40,3 +40,9 @@ Run from the repository root:
 ## Deployment
 
 The site is published from the `main` branch via GitHub Pages. The custom domain `reactor-model.org` is configured through `public/CNAME`.
+
+## License
+
+The source code in this repository is released under the BSD 3-Clause License (see [LICENSE](LICENSE)).
+
+The Reactor Model logo — `public/reactor-logo.svg` (also served as the favicon) and inline copies under `src/` — is **not** covered by the BSD license. It is © 2026 Marten Lohstroh and is subject to the terms described in [LOGO-USAGE.md](LOGO-USAGE.md).
