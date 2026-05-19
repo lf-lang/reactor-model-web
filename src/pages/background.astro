@@ -1,0 +1,257 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const CYPHY_PAPER_URL = 'https://ptolemy.berkeley.edu/publications/papers/19/Lohstroh_etAl_Reactor_CyPhy19_PDFA.pdf';
+const DISSERTATION_URL = 'https://www2.eecs.berkeley.edu/Pubs/TechRpts/2020/EECS-2020-235.pdf';
+const VSTTE_PAPER_URL = 'https://cfaed.tu-dresden.de/files/Images/people/chair-cc/publications/2310_Rossel_VSSTE.pdf';
+const LEAN_FORMALIZATION_URL = 'https://github.com/lf-lang/reactor-model';
+const CAL_PAPER_URL = 'https://arxiv.org/abs/2109.07771';
+const PTOLEMY_URL = 'https://ptolemy.berkeley.edu/';
+const LF_RESEARCH_URL = 'https://lf-lang.org/research';
+---
+
+<Layout title="Background — Reactor Model of Computation">
+	<main class="page-background">
+		<div class="page">
+			<section class="hero">
+				<h1>Background</h1>
+				<p class="lead">
+					Why the reactor model exists, what it offers, and the principles that make it
+					work.
+				</p>
+			</section>
+
+			<section class="prose">
+				<h2>The problem</h2>
+				<p>
+					Software that drives physical systems — robots, vehicles, factory equipment,
+					medical devices — must coordinate many activities in parallel and in real time.
+					Data from many sensors flows across multiple processors and networked
+					subsystems and must be turned into timely actions on the physical world. As
+					system complexity rises, concurrency and timing become the dominant engineering
+					challenge.
+				</p>
+				<p>
+					Existing tools struggle to meet each challenge in isolation and break down
+					entirely on their combination. Hard real-time deadlines can be met on a single
+					thread with a static schedule, but only with code whose worst-case execution
+					time can be bounded. Concurrency at scale can be achieved at low levels with
+					threads and locks, at higher levels with message-passing actors, or at
+					architectural scale with service-oriented systems — but often at the cost of
+					nondeterminism. The two paradigms do not compose; their limitations compound.
+					Once parallel activities share a processor or a network, timing and behavioral
+					guarantees that hold in isolation no longer hold in concert. A task that should
+					run every ten milliseconds may slip; an event that should be handled before
+					another may be handled after. Two runs of the same code on the same inputs can
+					produce different results, in different orders, at different moments. Where a
+					missed deadline can damage equipment or endanger people, such nondeterminism is
+					more than an inconvenience: it makes systems hard to test, hard to debug, and
+					hard to verify.
+				</p>
+
+				<h2>How reactors meet the challenge</h2>
+				<p>
+					The reactor model addresses both concurrency and timing within a single
+					discipline. Programs are built from <em>reactors</em>: components that
+					communicate explicitly through ports. Events flowing through those ports carry
+					tags that fix their order and simultaneity, independent of physical timing. The result is
+					software whose behavior is reproducible by construction: the same inputs,
+					arriving at the same external times, always produce the same results, whether
+					the program runs on one core, many cores, or a distributed network of nodes.
+				</p>
+
+				<h3>Reactors and reactions</h3>
+				<p>
+					Reactors do not share memory
+					and do not call each other directly; they communicate only by sending values
+					through their output ports, which are wired to the inputs of other reactors.
+					Reactors respond to inputs and produce outputs via <em>reactions</em>. Reaction
+					order is determined by dependencies implied by the port connections among the
+					reactors that contain them.
+				</p>
+
+				<h3>Logical time</h3>
+				<p>
+					Every event carries
+					a tag that represents the event's place in the program's causal order, not just the
+					wall-clock time at which it was produced. A runtime schedules
+					reactions according to clear rules over these tags: events with earlier tags
+					are processed before later ones, and reactions that share a tag follow declared
+					dependencies. The wall clock still matters when the program interacts with the
+					physical world, but it never decides the order in which the program's own logic
+					runs. Given the same inputs and the same external timing, the same program
+					produces the same result every time.
+				</p>
+
+				<h3>Composition</h3>
+				<p>
+					Reactors compose. A reactor can contain other reactors, with
+					their ports wired together, forming a hierarchy that mirrors the structure of
+					the system being built. Modules built independently can be combined without
+					re-engineering their internals, because the rules of the model — events, ports,
+					time tags — apply uniformly at every level.
+				</p>
+
+				<h2>Why the model matters</h2>
+				<p>
+					The guarantees of the model shift the responsibility for managing concurrency
+					and timing from the engineer to the runtime, making reactor programs
+					reproducible by construction and easier to test, debug, and verify.
+				</p>
+				<p>
+					The model also makes the relationship between <em>logical time</em> (when things
+					are intended to happen) and <em>physical time</em> (when things actually happen)
+					part of application logic rather than a property only of the underlying system.
+					This has enabled quantitative reasoning about availability and consistency at
+					the application level, producing the <strong>CAL theorem</strong>
+					(<a href={CAL_PAPER_URL} target="_blank" rel="noopener noreferrer">Lee, Bateni,
+					Lin, Lohstroh, Menard, <em>Quantifying and Generalizing the CAP Theorem</em>,
+					2021</a>): a generalization of Brewer's CAP theorem that replaces the binary
+					notion of network partition with a numerical measure of latency, yielding an
+					algebraic relation among consistency, availability, and latency. The
+					implications of these trade-offs, and how applications can most effectively
+					leverage them, are among the most active areas of research surrounding the
+					reactor model.
+				</p>
+				<p>
+					The model's operational semantics also admit a machine-checked proof of
+					determinism
+					(<a href={VSTTE_PAPER_URL} target="_blank" rel="noopener noreferrer">Rossel,
+					Lin, Lohstroh, Castrillon, Goens, <em>Provable Determinism for Software in
+					Cyber-Physical Systems</em>, VSTTE 2023</a>); the accompanying Lean&nbsp;4 proof
+					development is at
+					<a href={LEAN_FORMALIZATION_URL} target="_blank" rel="noopener noreferrer">lf-lang/reactor-model</a>.
+					Lingua Franca has provided a platform for research on real-time scheduling,
+					federated coordination, and programming-language design for cyber-physical
+					systems.
+				</p>
+
+				<h2>Origins</h2>
+				<p>
+					The reactor model was first defined in the paper of Lohstroh et al. that introduced
+					it, and expanded on in Lohstroh's PhD dissertation, advised by Prof. Edward A. Lee:
+				</p>
+				<ul class="references">
+					<li>
+						Marten Lohstroh, Iñigo Incer Romero, Andrés Goens, Patricia Derler, Jeronimo
+						Castrillon, Edward A. Lee, and Alberto Sangiovanni-Vincentelli.
+						<a href={CYPHY_PAPER_URL} target="_blank" rel="noopener noreferrer"><em>Reactors:
+						A Deterministic Model for Composable Reactive Systems</em></a>. CyPhy'19, held in
+						conjunction with ESWEEK 2019.
+					</li>
+					<li>
+						Marten Lohstroh.
+						<a href={DISSERTATION_URL} target="_blank" rel="noopener noreferrer"><em>Reactors:
+						A Deterministic Model of Concurrent Computation for Reactive Systems</em></a>.
+						PhD dissertation, UC Berkeley, UCB/EECS-2020-235, 2020.
+					</li>
+				</ul>
+				<p>
+					The reactor model continues a lineage of time-centric models of
+					computation developed in Edward A. Lee's
+					<a href={PTOLEMY_URL} target="_blank" rel="noopener noreferrer">Ptolemy project</a>
+					at UC Berkeley. It draws on synchronous-reactive languages, discrete-event
+					modeling, and the actor model — combining and refining ideas from each into a
+					programming model with deterministic concurrency under explicit logical time.
+				</p>
+				<p>
+					Alongside the formal model, Lohstroh's dissertation presented
+					<a href="https://lf-lang.org/" target="_blank" rel="noopener noreferrer">Lingua Franca</a>,
+					its first concrete implementation: a polyglot coordination language in which
+					reactor structure is described in LF while the code inside reactions is written
+					in a chosen target language (C, C++, Python, Rust, or TypeScript), with a
+					toolchain that combines the two into an executable program. Lingua Franca has
+					been developed through an international collaboration spanning UC Berkeley, TU
+					Dresden, Kiel University, UT Dallas, the University of Arizona, and other
+					partner institutions. Most
+					subsequent research applying the reactor model to real systems has been
+					carried out in the Lingua Franca ecosystem; see
+					<a href={LF_RESEARCH_URL} target="_blank" rel="noopener noreferrer">lf-lang.org/research</a>
+					for that body of work.
+				</p>
+			</section>
+		</div>
+	</main>
+
+	<style>
+		.page {
+			max-width: 760px;
+			margin: 0 auto;
+			padding: 3rem 1.5rem 4rem;
+			font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+			line-height: 1.65;
+			color: #111827;
+		}
+
+		.hero {
+			margin-bottom: 2rem;
+		}
+
+		h1 {
+			font-size: clamp(2.2rem, 3vw + 1.5rem, 3rem);
+			margin: 0 0 0.75rem;
+			letter-spacing: -0.03em;
+		}
+
+		.lead {
+			font-size: 1.1rem;
+			color: #374151;
+			margin: 0;
+		}
+
+		.prose h2 {
+			font-size: 1.35rem;
+			margin: 2.25rem 0 0.75rem;
+			letter-spacing: -0.02em;
+		}
+
+		.prose h3 {
+			font-size: 1.1rem;
+			margin: 1.5rem 0 0.5rem;
+			letter-spacing: -0.01em;
+		}
+
+		.prose p {
+			margin: 0 0 1rem;
+			color: #374151;
+		}
+
+		.prose a {
+			color: #4338ca;
+		}
+
+		.prose a:hover {
+			color: #6366f1;
+		}
+
+		.references {
+			margin: 0 0 1rem;
+			padding-left: 1.25rem;
+			color: #374151;
+		}
+
+		.references li + li {
+			margin-top: 0.5rem;
+		}
+
+		@media (prefers-color-scheme: dark) {
+			.page {
+				color: #e5e7eb;
+			}
+			.page-background {
+				background: radial-gradient(circle at top, #1f2937 0, #020617 55%);
+			}
+			.lead,
+			.prose p,
+			.references {
+				color: #d1d5db;
+			}
+			.prose a {
+				color: #a5b4fc;
+			}
+			.prose a:hover {
+				color: #c7d2fe;
+			}
+		}
+	</style>
+</Layout>
