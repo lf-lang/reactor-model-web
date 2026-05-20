@@ -499,6 +499,9 @@ const REACTOR_MODEL_GOOGLE_GROUP_URL = 'https://groups.google.com/g/reactor-mode
 
 	<script is:inline>
 		(function() {
+			if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+				return;
+			}
 			const paths = [
 				['top', 'ml', 'bl'],
 				['top', 'ml', 'br'],
