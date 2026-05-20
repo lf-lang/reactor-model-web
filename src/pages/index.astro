@@ -61,27 +61,26 @@ const REACTOR_MODEL_GOOGLE_GROUP_URL = 'https://groups.google.com/g/reactor-mode
       </nav>
 
       <section id="overview" class="overview">
-        <h2>High-level overview</h2>
+        <h2>At a glance</h2>
         <p>
-          In the reactor model, systems are built from <strong>reactors</strong>: modular components
-          that communicate via input and output ports. Reactors react to discrete events, which
-          are tagged with logical time, and are scheduled according to clear rules that respect
-          causality.
+          The reactor model is a way to build concurrent, real-time software whose behavior is
+          deterministic by construction. The same program can run unchanged on a microcontroller,
+          on a multicore machine, or across a network of nodes — making systems built this way
+          easier to test, deploy, and verify.
         </p>
         <p>
-          Because reactions are triggered by time-stamped events rather than low-level threads or
-          shared memory, the same design can be executed on a single machine, across a network, or on
-          resource-constrained embedded platforms while preserving deterministic behavior (when
-          desired). This makes the reactor model especially well-suited for
-          <strong>cyber-physical systems</strong>, <strong>real-time control</strong>, and
-          <strong>autonomous robotics</strong>.
+          The model is especially well-suited for <strong>cyber-physical systems</strong>,
+          <strong>real-time control</strong>, and <strong>autonomous robotics</strong>.
         </p>
         <ul class="key-points">
-          <li><strong>Modular structure</strong>: systems are composed from reactors with well-defined interfaces.</li>
-          <li><strong>Logical time</strong>: events carry time tags, clarifying ordering and causality.</li>
-          <li><strong>Deterministic concurrency</strong>: parallel execution is allowed without sacrificing predictable outcomes.</li>
-          <li><strong>Platform versatility</strong>: the same model spans desktops, embedded devices, and distributed systems.</li>
+          <li><strong>Reactive causality</strong>: code executes in an order that respects declared dependencies.</li>
+          <li><strong>Logical time</strong>: events carry time tags that fix order and simultaneity, independent of physical timing.</li>
+          <li><strong>Real-time built in</strong>: deadlines and periodic behavior are explicit; deviations are detectable.</li>
+          <li><strong>Platform versatility</strong>: the same model spans embedded, multicore, and distributed systems.</li>
         </ul>
+        <p>
+          For more details about the reactor model, see the <a href="/background/">Background</a> page.
+        </p>
       </section>
 
       <section id="projects" class="projects">
