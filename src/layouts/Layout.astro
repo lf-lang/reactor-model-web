@@ -15,7 +15,7 @@ const { title } = Astro.props;
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Reactor Model of Computation</title>
+		<title>{title ?? 'Reactor Model of Computation'}</title>
 	</head>
 	<body>
 		<header class="site-nav">
