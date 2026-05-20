@@ -42,7 +42,10 @@ const LF_RESEARCH_URL = 'https://lf-lang.org/research';
 					Concurrency at scale can be achieved at low levels with
 					threads, at higher levels with message-passing actors, or at
 					architectural scale with service-oriented systems — but often at the cost of
-					nondeterminism. The two paradigms do not compose; their limitations compound.
+					nondeterminism.
+				</p>
+				<p>
+					Conventional timing and concurrency models do not compose; their limitations compound.
 					Once parallel activities share a processor or a network, timing and behavioral
 					guarantees that hold in isolation no longer hold in concert. A task that should
 					run every ten milliseconds may slip; an event that should be handled before
@@ -238,9 +241,6 @@ const LF_RESEARCH_URL = 'https://lf-lang.org/research';
 					Cyber-Physical Systems</em>, VSTTE 2023</a>); the accompanying Lean&nbsp;4 proof
 					development is at
 					<a href={LEAN_FORMALIZATION_URL} target="_blank" rel="noopener noreferrer">lf-lang/reactor-model</a>.
-					Lingua Franca has provided a platform for research on real-time scheduling,
-					federated coordination, and programming-language design for cyber-physical
-					systems.
 				</p>
 
 				<h2>Origins</h2>
