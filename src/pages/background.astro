@@ -28,14 +28,18 @@ const LF_RESEARCH_URL = 'https://lf-lang.org/research';
 					medical devices — must coordinate many activities in parallel <em>and</em> in real time.
 					Data from many sensors flows across multiple processors and networked
 					subsystems and must be turned into timely actions on the physical world. As
-					system complexity rises, concurrency and timing become the dominant engineering
+					system complexity rises, concurrency and timing become a dominant engineering
 					challenge.
 				</p>
 				<p>
 					Existing tools struggle to meet each challenge in isolation and break down
 					entirely on their combination. Hard real-time deadlines can be met on a single
 					thread with a static schedule, but only with code whose worst-case execution
-					time can be bounded. Concurrency at scale can be achieved at low levels with
+					time can be bounded. Synchronous-reactive languages — Esterel, Lustre, SCADE —
+					establish deterministic semantics within a synchronous, single-threaded execution
+					model and have been used in safety-critical industrial systems for decades, but
+					they do not address parallel execution across cores or distributed deployment.
+					Concurrency at scale can be achieved at low levels with
 					threads, at higher levels with message-passing actors, or at
 					architectural scale with service-oriented systems — but often at the cost of
 					nondeterminism. The two paradigms do not compose; their limitations compound.
@@ -224,8 +228,7 @@ const LF_RESEARCH_URL = 'https://lf-lang.org/research';
 					notion of network partition with a numerical measure of latency, yielding an
 					algebraic relation among consistency, availability, and latency. The
 					implications of these trade-offs, and how applications can most effectively
-					leverage them, are among the most active areas of research surrounding the
-					reactor model currently.
+					leverage them, are an active area of current research.
 				</p>
 				<p>
 					The model's operational semantics also admit a machine-checked proof of
@@ -276,7 +279,7 @@ const LF_RESEARCH_URL = 'https://lf-lang.org/research';
 					in a chosen target language (C, C++, Python, Rust, or TypeScript), with a
 					toolchain that combines the two into an executable program. Lingua Franca has
 					been developed through an international collaboration spanning UC Berkeley, TU
-					Dresden, Kiel University, UT Dallas, the University of Arizona, and other
+					Dresden, Kiel University, NTNU, UT Dallas, the University of Arizona, and other
 					partner institutions. Most
 					subsequent research applying the reactor model to real systems has been
 					carried out in the Lingua Franca ecosystem; see
