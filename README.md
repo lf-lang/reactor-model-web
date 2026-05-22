@@ -8,14 +8,14 @@ The site is built with [Astro](https://astro.build) and deployed to GitHub Pages
 
 ```text
 /
-├── public/                  # static assets served as-is (favicon, CNAME)
+├── public/                  # static assets served as-is (logo, CNAME)
 ├── src/
 │   ├── assets/              # images and other bundled assets
-│   ├── components/          # reusable Astro components
 │   ├── layouts/             # shared page layouts
 │   │   └── Layout.astro
 │   └── pages/
 │       ├── index.astro      # landing page (overview, projects, events)
+│       ├── background.astro # deeper introduction to the reactor model
 │       └── events/
 │           ├── index.astro
 │           └── recps-2026.astro
