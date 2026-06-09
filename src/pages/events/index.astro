@@ -1,14 +1,37 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 
+const today = new Date();
+const isUpcoming = (date: string) => new Date(date + 'T12:00:00') >= today;
+
+const recpsWorkshops = [
+  {
+    title: "ReCPS: Workshop on Reactive Cyber-Physical Systems",
+    date: "2026-04-20",
+    location: "Palazzo della Gran Guardia, Room Bohème · Verona, Italy (DATE 2026)",
+    description:
+      "Workshop on Reactive Cyber-Physical Systems: Design, Simulation, and Coordination, co-located with the Design, Automation and Test in Europe (DATE) Conference 2026.",
+    link: "/events/recps-2026/",
+    internal: true,
+  },
+];
+
 const tcrsWorkshops = [
+  {
+    title: "TCRS '26: Time-Centric Reactive Software",
+    date: "2026-10-08",
+    location: "Barcelona, Spain (ESWEEK 2026)",
+    description:
+      "Fourth edition of the workshop on Time-Centric Reactive Software, co-located with Embedded Systems Week (ESWEEK) 2026. Exact date to be announced (October 8 or 9, 2026).",
+    link: "https://www.tcrs.io/",
+  },
   {
     title: "TCRS '25: Time-Centric Reactive Software",
     date: "2025-10-02",
     location: "Taipei, Taiwan (ESWEEK 2025)",
     description:
       "Third edition of the workshop on Time-Centric Reactive Software, co-located with Embedded Systems Week (ESWEEK) 2025 at the Taipei International Convention Center.",
-    link: "https://www.tcrs.io/",
+    link: "https://www.tcrs.io/2025",
   },
   {
     title: "TCRS '24: Time-Centric Reactive Software",
@@ -27,6 +50,8 @@ const tcrsWorkshops = [
     link: "https://www.tcrs.io/2023/",
   },
 ];
+
+const upcomingEvents = [...recpsWorkshops, ...tcrsWorkshops].filter(e => isUpcoming(e.date));
 ---
 
 <Layout title="Events — Reactor Model of Computation">
@@ -38,22 +63,67 @@ const tcrsWorkshops = [
 			</p>
 		</section>
 
+		{upcomingEvents.length > 0 && (
+			<section class="events-section">
+				<h2>Upcoming</h2>
+				<ul class="event-list">
+					{upcomingEvents.map((event) => (
+						<li class="event-card">
+							<a
+								href={event.link}
+								{...(event.internal ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+								class="event-link"
+							>
+								<h3 class="event-title">{event.title}</h3>
+								<p class="event-meta">
+									<time datetime={event.date}>
+										{new Date(event.date + 'T12:00:00').toLocaleDateString('en-US', {
+											year: 'numeric',
+											month: 'long',
+											day: 'numeric',
+										})}
+									</time>
+									<span class="event-location"> · {event.location}</span>
+								</p>
+								<p class="event-description">{event.description}</p>
+								<span class="event-cta">{event.internal ? 'View event details →' : 'Visit workshop site →'}</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		)}
+
 		<section class="events-section">
-			<h2>Upcoming</h2>
+			<h2>ReCPS workshops</h2>
+			<p class="section-intro">
+				The Reactive Cyber-Physical Systems (ReCPS) workshop series focuses on modeling, design,
+				simulation, analysis, and verification of reactive CPS. Editions are linked below.
+			</p>
 			<ul class="event-list">
-				<li class="event-card">
-					<a href="/events/recps-2026/" class="event-link event-link-internal">
-						<h3 class="event-title">ReCPS: Workshop on Reactive Cyber-Physical Systems</h3>
-						<p class="event-meta">
-							<time datetime="2026-04-20">April 20, 2026</time>
-							<span class="event-location"> · Palazzo della Gran Guardia, Room Bohème · Verona, Italy (DATE 2026 Conference)</span>
-						</p>
-						<p class="event-description">
-							Workshop on Reactive Cyber-Physical Systems: Design, Simulation, and Coordination, co-located with the Design, Automation and Test in Europe (DATE) Conference 2026.
-						</p>
-						<span class="event-cta">View event details →</span>
-					</a>
-				</li>
+				{recpsWorkshops.map((event) => (
+					<li class="event-card">
+						<a
+							href={event.link}
+							{...(event.internal ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+							class="event-link"
+						>
+							<h3 class="event-title">{event.title}</h3>
+							<p class="event-meta">
+								<time datetime={event.date}>
+									{new Date(event.date + 'T12:00:00').toLocaleDateString('en-US', {
+										year: 'numeric',
+										month: 'long',
+										day: 'numeric',
+									})}
+								</time>
+								<span class="event-location"> · {event.location}</span>
+							</p>
+							<p class="event-description">{event.description}</p>
+							<span class="event-cta">{event.internal ? 'View event details →' : 'Visit workshop site →'}</span>
+						</a>
+					</li>
+				))}
 			</ul>
 		</section>
 
@@ -61,8 +131,8 @@ const tcrsWorkshops = [
 			<h2>TCRS workshops</h2>
 			<p class="section-intro">
 				The Time-Centric Reactive Software (TCRS) workshop series brings together researchers and
-				practitioners working on reactive, time-aware software and the reactor model. Past editions
-				are linked below.
+				practitioners working on reactive, time-aware software and the reactor model. Current and
+				past editions are linked below.
 			</p>
 			<ul class="event-list">
 				{tcrsWorkshops.map((event) => (
