@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" viewBox="-20 -20 190 213" role="img" aria-labelledby="logo-title logo-desc">
+  <title id="logo-title">Reactor Model</title>
+  <desc id="logo-desc">Logo for the Reactor Model of Computation. Designed by Marten Lohstroh. Copyright © 2026 Marten Lohstroh. All rights reserved. See LOGO-USAGE.md for terms.</desc>
+  <metadata>
+    <rdf:RDF>
+      <rdf:Description rdf:about="">
+        <dc:title>Reactor Model logo</dc:title>
+        <dc:creator>Marten Lohstroh</dc:creator>
+        <dc:rights>Copyright © 2026 Marten Lohstroh. All rights reserved.</dc:rights>
+        <dc:date>2026</dc:date>
+        <dc:description>Logo for the Reactor Model of Computation. See LOGO-USAGE.md for usage terms.</dc:description>
+      </rdf:Description>
+    </rdf:RDF>
+  </metadata>
+  <style>
+    svg { color: #111827; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #e5e7eb; }
+    }
+  </style>
+  <g stroke="currentColor" stroke-width="12" fill="none" stroke-linecap="round">
+    <line x1="100" y1="0" x2="0" y2="173.2" />
+    <line x1="100" y1="0" x2="150" y2="86.6" />
+    <line x1="50" y1="86.6" x2="150" y2="86.6" />
+    <line x1="50" y1="86.6" x2="100" y2="173.2" />
+  </g>
+  <g fill="currentColor">
+    <circle cx="100" cy="0" r="18" />
+    <circle cx="50" cy="86.6" r="18" />
+    <circle cx="150" cy="86.6" r="18" />
+    <circle cx="0" cy="173.2" r="18" />
+    <circle cx="100" cy="173.2" r="18" />
+  </g>
+</svg>

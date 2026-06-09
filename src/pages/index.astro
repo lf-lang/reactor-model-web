@@ -5,63 +5,107 @@ const REACTOR_MODEL_GOOGLE_GROUP_URL = 'https://groups.google.com/g/reactor-mode
 ---
 
 <Layout>
-  <main class="page-background">
+  <div class="page-background">
     <div class="page">
       <section class="hero">
-        <h1>Reactor Model of Computation</h1>
-        <p class="lead">
-          The reactor model is a way to structure concurrent, event-driven systems so that their
-          behavior is deterministic, understandable, and predictable even in the presence of real-time
-          interaction, distribution, and parallelism.
-        </p>
-        <div class="subscribe-cta" role="region" aria-label="Community mailing list">
-          <div class="subscribe-cta-inner">
-            <div class="subscribe-cta-copy">
-              <span class="subscribe-cta-label">Reactor Model Community</span>
-              <p class="subscribe-cta-text">
-                Subscribe to our mailing list by joining the <a href={REACTOR_MODEL_GOOGLE_GROUP_URL} target="_blank" rel="noopener noreferrer" class="subscribe-cta-link">reactor-model Google Group</a> for announcements and discussion.
-              </p>
-            </div>
-            <a
-              href={REACTOR_MODEL_GOOGLE_GROUP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="subscribe-cta-button"
-            >
-              Subscribe on Google Groups
-            </a>
+        <div class="hero-main">
+          <svg class="hero-logo" viewBox="-20 -20 190 213" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="12" fill="none" stroke-linecap="round">
+              <line x1="100" y1="0" x2="0" y2="173.2" />
+              <line x1="100" y1="0" x2="150" y2="86.6" />
+              <line x1="50" y1="86.6" x2="150" y2="86.6" />
+              <line x1="50" y1="86.6" x2="100" y2="173.2" />
+            </g>
+            <g class="rings">
+              <circle class="ring" id="r-ring-top" cx="100" cy="0" r="18" />
+              <circle class="ring" id="r-ring-ml" cx="50" cy="86.6" r="18" />
+              <circle class="ring" id="r-ring-mr" cx="150" cy="86.6" r="18" />
+              <circle class="ring" id="r-ring-bl" cx="0" cy="173.2" r="18" />
+              <circle class="ring" id="r-ring-br" cx="100" cy="173.2" r="18" />
+            </g>
+            <g fill="currentColor">
+              <circle class="vertex" id="r-node-top" cx="100" cy="0" r="18" />
+              <circle class="vertex" id="r-node-ml" cx="50" cy="86.6" r="18" />
+              <circle class="vertex" id="r-node-mr" cx="150" cy="86.6" r="18" />
+              <circle class="vertex" id="r-node-bl" cx="0" cy="173.2" r="18" />
+              <circle class="vertex" id="r-node-br" cx="100" cy="173.2" r="18" />
+            </g>
+          </svg>
+          <div class="hero-text">
+            <h1 class="visually-hidden">Reactor Model of Computation</h1>
+            <p class="lead">
+              The reactor model is a way to structure concurrent, event-driven systems so that their
+              behavior is deterministic, understandable, and predictable even in the presence of real-time
+              interaction, distribution, and parallelism.
+            </p>
           </div>
+        </div>
+        <div class="subscribe-cta" role="region" aria-label="Community mailing list">
+          <span class="subscribe-cta-label">
+            <svg class="subscribe-cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 11l18-5v12L3 14v-3z" />
+              <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" />
+            </svg>
+            Reactor Model Community
+          </span>
+          <p class="subscribe-cta-text">
+            Subscribe to our mailing list by joining the <a href={REACTOR_MODEL_GOOGLE_GROUP_URL} target="_blank" rel="noopener noreferrer" class="subscribe-cta-link">reactor-model Google Group</a> for announcements and discussion.
+          </p>
         </div>
       </section>
 
-      <nav class="section-nav" aria-label="Page sections">
-        <a href="#overview" class="section-nav-link">Overview</a>
-        <a href="#projects" class="section-nav-link">Projects</a>
-        <a href="#events" class="section-nav-link">Events</a>
-      </nav>
-
       <section id="overview" class="overview">
-        <h2>High-level overview</h2>
+        <h2>At a glance</h2>
         <p>
-          In the reactor model, systems are built from <strong>reactors</strong>: modular components
-          that communicate via input and output ports. Reactors react to discrete events, which
-          are tagged with logical time, and are scheduled according to clear rules that respect
-          causality.
+          The reactor model is a way to build concurrent, real-time software whose behavior is
+          deterministic by construction. The same program can run unchanged on a microcontroller,
+          on a multicore machine, or across a network of nodes — making systems built this way
+          easier to test, deploy, and verify.
         </p>
         <p>
-          Because reactions are triggered by time-stamped events rather than low-level threads or
-          shared memory, the same design can be executed on a single machine, across a network, or on
-          resource-constrained embedded platforms while preserving deterministic behavior (when
-          desired). This makes the reactor model especially well-suited for
-          <strong>cyber-physical systems</strong>, <strong>real-time control</strong>, and
-          <strong>autonomous robotics</strong>.
+          The model is especially well-suited for <strong>cyber-physical systems</strong>,
+          <strong>real-time control</strong>, and <strong>autonomous robotics</strong>.
         </p>
+        <h3>Distinguishing features</h3>
         <ul class="key-points">
-          <li><strong>Modular structure</strong>: systems are composed from reactors with well-defined interfaces.</li>
-          <li><strong>Logical time</strong>: events carry time tags, clarifying ordering and causality.</li>
-          <li><strong>Deterministic concurrency</strong>: parallel execution is allowed without sacrificing predictable outcomes.</li>
-          <li><strong>Platform versatility</strong>: the same model spans desktops, embedded devices, and distributed systems.</li>
+          <li>
+            <svg class="key-point-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3.5" y="6" width="2.5" height="13" rx="0.5" transform="rotate(-20 4.75 12.5)" />
+              <rect x="9.5" y="6" width="2.5" height="13" rx="0.5" />
+              <rect x="15.5" y="6" width="2.5" height="13" rx="0.5" />
+            </svg>
+            <span><strong>Causal reactivity</strong>: code executes in an order that respects declared dependencies.</span>
+          </li>
+          <li>
+            <svg class="key-point-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 5h7l4 7h7" />
+              <path d="M3 19h7l4 -7" />
+              <polyline points="18 9 21 12 18 15" />
+            </svg>
+            <span><strong>Logical time</strong>: events carry time tags that fix order and simultaneity, independent of physical timing.</span>
+          </li>
+          <li>
+            <svg class="key-point-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="14" r="8" />
+              <path d="M12 10v4l3 2.5" />
+              <path d="M9 2h6" />
+              <path d="M12 2v4" />
+            </svg>
+            <span><strong>Real-time built in</strong>: deadlines and periodic behavior are explicit; deviations are detectable.</span>
+          </li>
+          <li>
+            <svg class="key-point-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+            </svg>
+            <span><strong>Platform versatility</strong>: the same model spans embedded, multicore, and distributed systems.</span>
+          </li>
         </ul>
+        <p>
+          For more details about the reactor model, see the <a href="/background/">Background</a> page.
+        </p>
       </section>
 
       <section id="projects" class="projects">
@@ -82,15 +126,15 @@ const REACTOR_MODEL_GOOGLE_GROUP_URL = 'https://groups.google.com/g/reactor-mode
 
           <a
             class="card"
-            href="https://www.xronos.com/#platform"
+            href="https://github.com/xronos-inc/xronos"
             target="_blank"
             rel="noreferrer"
           >
-            <h3>Xronos Platform</h3>
+            <h3>Xronos</h3>
             <p>
-              Xronos provides ready-to-deploy software infrastructure for scalable, safe,
-              AI-driven robotics and mobility solutions, with a focus on deterministic development,
-              real-time observability, and seamless integration.
+              A production-grade SDK built on the reactor model by its originators. Python and
+              C++ APIs for deterministic, real-time control, with built-in observability. Its
+              AI layer enables agentic software development.
             </p>
           </a>
 
@@ -100,11 +144,11 @@ const REACTOR_MODEL_GOOGLE_GROUP_URL = 'https://groups.google.com/g/reactor-mode
             target="_blank"
             rel="noreferrer"
           >
-            <h3>reactor-uc Runtime</h3>
+            <h3>Reactor µC</h3>
             <p>
-              reactor-uc is a lightweight reactor runtime for Lingua Franca targeting distributed,
-              resource-constrained embedded systems, supporting platforms such as Zephyr, RIOT,
-              Raspberry Pi Pico, and POSIX.
+              reactor-uc is a C-based task scheduling runtime that uses Lingua Franca to target
+              distributed, resource-constrained embedded systems, supporting platforms such as
+              Zephyr, RIOT, Raspberry Pi Pico, and POSIX.
             </p>
           </a>
  
@@ -114,9 +158,9 @@ const REACTOR_MODEL_GOOGLE_GROUP_URL = 'https://groups.google.com/g/reactor-mode
 						target="_blank"
 						rel="noreferrer"
 					>
-					<h3>Rosia Framework</h3>
+					<h3>Rosia</h3>
 					<p>
-						Rosia is a Python framework for building reactive systems using the reactor model. It gives a more deterministic alternative to ROS.
+						Rosia is a Python framework for building reactive systems, drawing on ideas from the reactor model. It aims to provide a more reproducible alternative to ROS.
 					</p>
 				</a>
 		</div>
@@ -135,51 +179,116 @@ const REACTOR_MODEL_GOOGLE_GROUP_URL = 'https://groups.google.com/g/reactor-mode
         </div>
       </section>
     </div>
-  </main>
+  </div>
   <style>
 		.page {
 			max-width: 960px;
 			margin: 0 auto;
 			padding: 3rem 1.5rem 4rem;
-			font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+			font-family: 'Mulish', 'Avenir Next', 'Avenir', system-ui, sans-serif;
 			line-height: 1.6;
 			color: #111827;
 		}
 
 		.hero {
 			margin-bottom: 1.5rem;
+			padding: 2rem 1rem;
+			background:
+				radial-gradient(ellipse 65% 90% at 18% 45%, rgba(219, 149, 85, 0.10), transparent 65%),
+				radial-gradient(ellipse 55% 70% at 85% 25%, rgba(99, 102, 241, 0.06), transparent 65%);
+			border-radius: 1rem;
 		}
 
-		.section-nav {
+		.visually-hidden {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			padding: 0;
+			margin: -1px;
+			overflow: hidden;
+			clip: rect(0, 0, 0, 0);
+			white-space: nowrap;
+			border: 0;
+		}
+
+		.hero-main {
 			display: flex;
-			gap: 0.25rem;
-			margin-bottom: 2.5rem;
-			padding: 0.25rem;
-			background: #f3f4f6;
-			border-radius: 0.5rem;
-			width: fit-content;
+			align-items: center;
+			gap: 3.5rem;
+			margin-bottom: 1.75rem;
 		}
 
-		.section-nav-link {
-			padding: 0.5rem 1rem;
-			font-size: 0.9rem;
-			font-weight: 500;
-			color: #4b5563;
-			text-decoration: none;
-			border-radius: 0.375rem;
-			transition: color 0.15s, background 0.15s;
+		.hero-text {
+			flex: 1;
+			min-width: 0;
+			padding: 0.5rem 0;
 		}
 
-		.section-nav-link:hover {
-			color: #111827;
-			background: #fff;
-			box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+		.hero-logo {
+			width: 180px;
+			height: auto;
+			flex-shrink: 0;
+			color: #4d4a59;
+			overflow: visible;
+		}
+
+		.hero-logo .vertex {
+			transition: fill 0.5s ease, filter 0.5s ease;
+		}
+
+		.hero-logo .vertex.r-active {
+			fill: #db9555;
+			filter:
+				drop-shadow(0 0 2px rgba(219, 149, 85, 0.45))
+				drop-shadow(0 0 8px rgba(219, 149, 85, 0.25))
+				drop-shadow(0 0 16px rgba(219, 149, 85, 0.1));
+		}
+
+		.hero-logo .ring {
+			fill: none;
+			stroke: #db9555;
+			stroke-width: 3;
+			opacity: 0;
+			pointer-events: none;
+		}
+
+		.hero-logo .ring.r-active {
+			animation: ringPulse 900ms ease-out;
+		}
+
+		@keyframes ringPulse {
+			0% {
+				r: 18;
+				opacity: 0.3;
+				stroke-width: 4;
+			}
+			100% {
+				r: 38;
+				opacity: 0;
+				stroke-width: 0.5;
+			}
+		}
+
+		@media (max-width: 640px) {
+			.hero-main {
+				flex-direction: column;
+				align-items: stretch;
+				gap: 1.5rem;
+			}
+			.hero-logo {
+				width: 140px;
+				align-self: center;
+			}
+			.subscribe-cta {
+				width: 100%;
+			}
 		}
 
 		h1 {
-			font-size: clamp(2.2rem, 3vw + 1.5rem, 3rem);
+			font-size: clamp(1.8rem, 2.5vw + 1.2rem, 2.5rem);
 			margin: 0 0 0.75rem;
-			letter-spacing: -0.03em;
+			text-transform: uppercase;
+			letter-spacing: 0.04em;
 		}
 
 		.lead {
@@ -189,88 +298,48 @@ const REACTOR_MODEL_GOOGLE_GROUP_URL = 'https://groups.google.com/g/reactor-mode
 		}
 
 		.subscribe-cta {
-			margin-top: 1.75rem;
-			max-width: 46rem;
+			margin: 1.75rem 0 0 auto;
+			max-width: 28rem;
 			padding: 1.25rem 1.5rem;
 			border-radius: 0.75rem;
-			background: linear-gradient(135deg, #4338ca 0%, #6366f1 100%);
-			box-shadow:
-				0 4px 14px rgba(79, 70, 229, 0.35),
-				0 2px 4px rgba(15, 23, 42, 0.12);
-		}
-
-		.subscribe-cta-inner {
-			display: flex;
-			flex-wrap: wrap;
-			align-items: center;
-			justify-content: space-between;
-			gap: 1.25rem;
-		}
-
-		.subscribe-cta-copy {
-			flex: 1 1 16rem;
-			min-width: 0;
+			background: #eef2ff;
+			border: 1px solid #c7d2fe;
 		}
 
 		.subscribe-cta-label {
-			display: block;
+			display: inline-flex;
+			align-items: center;
+			gap: 0.45rem;
 			font-size: 0.7rem;
 			font-weight: 700;
 			letter-spacing: 0.08em;
 			text-transform: uppercase;
-			color: rgba(255, 255, 255, 0.85);
+			color: #4338ca;
 			margin-bottom: 0.35rem;
+		}
+
+		.subscribe-cta-icon {
+			width: 0.95rem;
+			height: 0.95rem;
+			flex-shrink: 0;
 		}
 
 		.subscribe-cta-text {
 			margin: 0;
 			font-size: 1rem;
 			line-height: 1.5;
-			color: rgba(255, 255, 255, 0.96);
+			color: #374151;
 		}
 
 		.subscribe-cta-link {
-			color: #fff;
+			color: #4f46e5;
 			font-weight: 600;
 			text-decoration: underline;
 			text-underline-offset: 3px;
 		}
 
 		.subscribe-cta-link:hover {
-			color: #e0e7ff;
-		}
-
-		.subscribe-cta-button {
-			display: inline-flex;
-			align-items: center;
-			justify-content: center;
-			flex-shrink: 0;
-			padding: 0.85rem 1.5rem;
-			font-size: 1.05rem;
-			font-weight: 600;
-			color: #312e81 !important;
-			background: #fff;
-			border-radius: 0.5rem;
-			text-decoration: none;
-			box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
-			transition:
-				background 0.15s,
-				color 0.15s,
-				transform 0.12s,
-				box-shadow 0.12s;
-			white-space: nowrap;
-		}
-
-		.subscribe-cta-button:hover {
-			background: #eef2ff;
-			color: #1e1b4b !important;
-			transform: translateY(-1px);
-			box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
-		}
-
-		.subscribe-cta-button:focus-visible {
-			outline: 2px solid #eef2ff;
-			outline-offset: 3px;
+			color: #3730a3;
 		}
 
 		h2 {
@@ -279,19 +348,39 @@ const REACTOR_MODEL_GOOGLE_GROUP_URL = 'https://groups.google.com/g/reactor-mode
 			letter-spacing: -0.02em;
 		}
 
+		h3 {
+			font-size: 1.05rem;
+			margin: 1.75rem 0 0.5rem;
+			letter-spacing: -0.01em;
+		}
+
 		p {
 			margin: 0 0 0.75rem;
 			color: #374151;
 		}
 
 		.key-points {
-			margin: 1rem 0 0;
-			padding-left: 1.25rem;
+			list-style: none;
+			margin: 1rem 0 1.5rem;
+			padding-left: 1rem;
 			color: #374151;
+			display: flex;
+			flex-direction: column;
+			gap: 0.5rem;
 		}
 
-		.key-points li + li {
-			margin-top: 0.25rem;
+		.key-points li {
+			display: flex;
+			align-items: flex-start;
+			gap: 0.75rem;
+		}
+
+		.key-point-icon {
+			width: 1.2rem;
+			height: 1.2rem;
+			flex-shrink: 0;
+			color: #4338ca;
+			margin-top: 0.15rem;
 		}
 
 		.overview,
@@ -355,10 +444,17 @@ const REACTOR_MODEL_GOOGLE_GROUP_URL = 'https://groups.google.com/g/reactor-mode
       .page {
         color: #e5e7eb;
       }
-			.page-background {
-				background: radial-gradient(circle at top, #1f2937 0, #020617 55%);
-			}
-
+      .lead {
+        color: #f1f5f9;
+      }
+      .hero-logo {
+        color: #cdcad6;
+      }
+      .hero {
+        background:
+          radial-gradient(ellipse 65% 90% at 18% 45%, rgba(219, 149, 85, 0.18), transparent 65%),
+          radial-gradient(ellipse 55% 70% at 85% 25%, rgba(99, 102, 241, 0.14), transparent 65%);
+      }
 			p,
 			.key-points,
 			.card p {
@@ -378,36 +474,79 @@ const REACTOR_MODEL_GOOGLE_GROUP_URL = 'https://groups.google.com/g/reactor-mode
 				background: rgba(15, 23, 42, 0.95);
 			}
 
-			.section-nav {
-				background: #1e293b;
-			}
-
-			.section-nav-link {
-				color: #9ca3af;
-			}
-
-			.section-nav-link:hover {
-				color: #e5e7eb;
-				background: #334155;
-				box-shadow: none;
-			}
-
 			.subscribe-cta {
-				background: linear-gradient(135deg, #312e81 0%, #4f46e5 100%);
-				box-shadow:
-					0 4px 18px rgba(99, 102, 241, 0.35),
-					0 2px 6px rgba(0, 0, 0, 0.35);
+				background: rgba(67, 56, 202, 0.15);
+				border-color: rgba(165, 180, 252, 0.3);
 			}
 
-			.subscribe-cta-button {
-				color: #1e1b4b !important;
-				background: #f8fafc;
+			.subscribe-cta-label {
+				color: #a5b4fc;
 			}
 
-			.subscribe-cta-button:hover {
-				background: #e0e7ff;
-				color: #0f172a !important;
+			.subscribe-cta-text {
+				color: #d1d5db;
+			}
+
+			.subscribe-cta-link {
+				color: #a5b4fc;
+			}
+
+			.subscribe-cta-link:hover {
+				color: #c7d2fe;
+			}
+
+			.key-point-icon {
+				color: #a5b4fc;
 			}
 		}
 	</style>
+
+	<script is:inline>
+		(function() {
+			if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+				return;
+			}
+			const paths = [
+				['top', 'ml', 'bl'],
+				['top', 'ml', 'br'],
+				['top', 'mr'],
+				['top', 'mr', 'ml', 'br'],
+				['top', 'mr', 'ml', 'bl'],
+				['ml', 'mr'],
+				['ml', 'bl'],
+				['ml', 'br'],
+				['top', 'ml', 'mr'],
+			];
+
+			function igniteNode(nodeId, duration) {
+				const node = document.getElementById('r-node-' + nodeId);
+				const ring = document.getElementById('r-ring-' + nodeId);
+				if (!node) return;
+				node.classList.add('r-active');
+				if (ring) {
+					ring.classList.remove('r-active');
+					ring.getBBox(); // force reflow so the animation restarts cleanly
+					ring.classList.add('r-active');
+					setTimeout(function() { ring.classList.remove('r-active'); }, 900);
+				}
+				setTimeout(function() { node.classList.remove('r-active'); }, duration);
+			}
+
+			function playPath(path) {
+				const step = 260;
+				path.forEach(function(nodeId, i) {
+					setTimeout(function() { igniteNode(nodeId, 500); }, i * step);
+				});
+				return path.length * step;
+			}
+
+			function loop() {
+				const path = paths[Math.floor(Math.random() * paths.length)];
+				const duration = playPath(path);
+				setTimeout(loop, duration + 800 + Math.random() * 1800);
+			}
+
+			setTimeout(loop, 800);
+		})();
+	</script>
 </Layout>
