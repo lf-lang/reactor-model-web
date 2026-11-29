@@ -1,8 +1,10 @@
 ---
 interface Props {
 	title?: string;
+	description?: string;
+	canonical?: URL;
 }
-const { title } = Astro.props;
+const { title, description, canonical } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -15,6 +17,8 @@ const { title } = Astro.props;
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet" />
 		<meta name="generator" content={Astro.generator} />
+		{description && <meta name="description" content={description} />}
+		{canonical && <link rel="canonical" href={canonical.href} />}
 		<title>{title ?? 'Reactor Model of Computation'}</title>
 	</head>
 	<body>
@@ -133,12 +137,23 @@ const { title } = Astro.props;
 		background: #f3f4f6;
 	}
 	.site-nav-link.site-nav-active {
-		color: #6366f1;
+		color: #4338ca;
 		font-weight: 500;
 		background: #eef2ff;
 	}
 	.site-main {
 		min-height: calc(100vh - 52px);
+	}
+	@media (max-width: 520px) {
+		.site-nav-inner {
+			flex-wrap: wrap;
+			justify-content: flex-start;
+			gap: 0.25rem 1rem;
+			padding-inline: 1rem;
+		}
+		.site-nav-link {
+			padding-inline: 0.5rem;
+		}
 	}
 	@media (prefers-color-scheme: dark) {
 		body {

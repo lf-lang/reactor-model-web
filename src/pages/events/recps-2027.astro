@@ -1,0 +1,295 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const dateUrl = 'https://www.date-conference.com/';
+const ccisUrl = 'https://link.springer.com/series/7899';
+const authorResourcesUrl = 'https://link.springer.com/series/558/information-for-authors-and-editors';
+const authorInstructionsUrl = 'https://cms-resources.apps.public.k8s.springernature.io/springer-cms/rest/v1/content/27852130/data/Instructions%20for%20Authors%20PDF';
+const codeOfConductUrl = 'https://www.springernature.com/gp/authors/book-authors-code-of-conduct';
+---
+
+<Layout
+	title="ReCPS 2027 at DATE — Reactor Model of Computation"
+	description="ReCPS 2027 explores the design, simulation, and coordination of reactive cyber-physical systems. DATE workshop W05, March 24, 2027, in Dresden, Germany."
+	canonical={new URL('/events/recps-2027/', Astro.site)}
+>
+	<div class="page">
+		<p class="back-link"><a href="/events/">← Events</a></p>
+
+		<header class="event-hero">
+			<p class="edition">ReCPS 2027 · <a href={dateUrl}>DATE 2027</a> · Workshop W05</p>
+			<h1>ReCPS: Workshop on Reactive Cyber-Physical Systems – Design, Simulation, and Coordination</h1>
+			<div class="event-meta">
+				<span><time datetime="2027-03-24">Wednesday, March 24, 2027</time></span>
+				<span><time datetime="2027-03-24T14:00:00+01:00">14:00</time>–<time datetime="2027-03-24T18:00:00+01:00">18:00</time> CET (UTC+01:00)</span>
+				<span>Dresden, Germany</span>
+			</div>
+		</header>
+
+		<section class="content-section">
+			<h2>About the workshop</h2>
+			<p>
+				ReCPS brings researchers and practitioners together to design, model, simulate, analyze, and
+				verify cyber-physical systems (CPS) that interact with their environments in real time.
+				The workshop explores how the <a href="/">reactor model of computation</a>,
+				<a href="https://www.lf-lang.org/">Lingua Franca</a>, and related approaches can make
+				concurrent systems more predictable and easier to compose.
+			</p>
+			<h3>Topics of interest</h3>
+			<ul class="topics">
+				<li>Cyber-physical production systems and smart manufacturing</li>
+				<li>Safety-critical and distributed CPS</li>
+				<li>Real-time scheduling, coordination, and deterministic execution</li>
+				<li>Simulation, co-simulation, and digital twins</li>
+				<li>Verification, testing, integration, and deployment</li>
+				<li>AI and machine learning for autonomous CPS, including foundation models</li>
+				<li>Human-in-the-loop CPS and interaction through large language models</li>
+			</ul>
+		</section>
+
+		<section class="content-section">
+			<h2>Call for contributions</h2>
+			<p>We welcome original research and demonstrations on reactive cyber-physical systems.</p>
+			<ul>
+				<li><strong>Full papers (12 pages or more)</strong> present mature research contributions.</li>
+				<li><strong>Short papers (6–11 pages)</strong> present substantive, self-contained work of narrower scope.</li>
+				<li><strong>Demo abstracts</strong> are reviewed for presentation at the workshop only. Format and length will be announced.</li>
+			</ul>
+			<p>
+				Page counts include references and appendices. Prepare proceedings papers in English using
+				<a href={authorResourcesUrl}>Springer’s computer-science proceedings LaTeX or Word templates</a>.
+				Follow the <a href={authorInstructionsUrl}>Springer author instructions (PDF)</a>.
+				Authors must follow the <a href={codeOfConductUrl}>Springer Nature Code of Conduct for Book Authors</a>.
+			</p>
+			<p>
+				Full and short papers undergo single-blind peer review, with at least three independent reviews
+				per manuscript. Conflicted reviewers and organizers are recused from evaluation and decisions
+				on the affected submission.
+			</p>
+			<p><strong>Submission website: TBD — details will be announced.</strong></p>
+		</section>
+
+		<section class="content-section">
+			<h2>Important dates</h2>
+			<dl class="details-list">
+				<div><dt>Submission deadline</dt><dd>TBD</dd></div>
+				<div><dt>Acceptance notification</dt><dd>TBD</dd></div>
+				<div><dt>Camera-ready deadline</dt><dd>TBD</dd></div>
+				<div><dt>Workshop</dt><dd><time datetime="2027-03-24">March 24, 2027</time></dd></div>
+			</dl>
+		</section>
+
+		<section class="content-section">
+			<h2>Proceedings</h2>
+			<div class="publication">
+				<img
+					class="ccis-logo"
+					src="/images/recps-2027/ccis-logo.png"
+					width="862"
+					height="727"
+					loading="lazy"
+					alt="Springer CCIS logo"
+				/>
+				<div>
+					<p>
+						Springer Nature has accepted the ReCPS 2027 proceedings for publication in
+						<a href={ccisUrl}>Communications in Computer and Information Science (CCIS)</a>.
+						Accepted full and short papers must be presented at the workshop.
+					</p>
+					<p>
+						For each accepted paper, submit the final source files and the matching PDF. Mark one
+						corresponding author and include their email in the paper header. That author must sign
+						the applicable Springer licence to publish by hand on behalf of all authors. The
+						organizers will provide the form with the final submission instructions.
+					</p>
+					<p>
+						We encourage authors to provide alternative text for figures. Springer will prepare it
+						when needed and ask the corresponding author to check it during proofing.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="content-section">
+			<h2>Programme</h2>
+			<p>The detailed programme, speakers, room, and registration information will be announced.</p>
+		</section>
+
+		<section class="content-section">
+			<h2>Organizers</h2>
+			<dl class="details-list">
+				<div>
+					<dt>General Chair</dt>
+					<dd>Hokeun Kim · Arizona State University, United States · <a href="mailto:hokeun@asu.edu">hokeun@asu.edu</a></dd>
+				</div>
+				<div>
+					<dt>Program Chair</dt>
+					<dd>Sebastiano Gaiardelli · Technical University of Munich, Germany · <a href="mailto:sebastiano.gaiardelli@tum.de">sebastiano.gaiardelli@tum.de</a></dd>
+				</div>
+			</dl>
+		</section>
+
+		<p class="previous-edition">Previous edition <a href="/events/recps-2026/">ReCPS 2026 at DATE in Verona</a></p>
+	</div>
+
+	<style>
+		.page {
+			max-width: 960px;
+			margin: 0 auto;
+			padding: 3rem 1.5rem 4rem;
+			font-family: 'Mulish', 'Avenir Next', 'Avenir', system-ui, sans-serif;
+			line-height: 1.6;
+			color: #111827;
+		}
+
+		a {
+			color: #4338ca;
+			text-underline-offset: 0.15em;
+		}
+
+		a:hover {
+			color: #312e81;
+		}
+
+		.back-link {
+			margin: 0 0 1rem;
+			font-size: 0.95rem;
+		}
+
+		.event-hero {
+			background: linear-gradient(135deg, #4338ca, #4f46e5);
+			color: #fff;
+			padding: clamp(1.5rem, 5vw, 3rem) clamp(1rem, 4vw, 2.5rem);
+			border-radius: 0.75rem;
+			text-align: center;
+		}
+
+		.edition {
+			margin: 0 0 0.75rem;
+			font-weight: 700;
+		}
+
+		.event-hero a {
+			color: inherit;
+		}
+
+		h1 {
+			max-width: 50rem;
+			margin: 0 auto 1rem;
+			font-size: clamp(1.65rem, 2.5vw + 1rem, 2.5rem);
+			line-height: 1.2;
+			text-wrap: balance;
+		}
+
+		.event-meta {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 0.25rem 1.5rem;
+		}
+
+		.content-section {
+			margin-top: 2.5rem;
+		}
+
+		h2 {
+			margin: 0 0 0.75rem;
+			font-size: 1.35rem;
+		}
+
+		h3 {
+			margin: 1.25rem 0 0.5rem;
+			font-size: 1.15rem;
+		}
+
+		p, ul {
+			margin: 0 0 0.75rem;
+		}
+
+		ul {
+			padding-inline-start: 1.5rem;
+		}
+
+		li + li {
+			margin-top: 0.25rem;
+		}
+
+		.details-list {
+			margin: 0;
+		}
+
+		.details-list div {
+			display: grid;
+			grid-template-columns: 13rem 1fr;
+			gap: 0.25rem 1rem;
+			padding: 0.5rem 0;
+			border-bottom: 1px solid #e5e7eb;
+		}
+
+		dt {
+			font-weight: 700;
+		}
+
+		dd {
+			margin: 0;
+			overflow-wrap: anywhere;
+		}
+
+		.publication {
+			display: flex;
+			align-items: flex-start;
+			gap: 1.5rem;
+		}
+
+		.ccis-logo {
+			width: 7rem;
+			height: auto;
+			border-radius: 0.25rem;
+		}
+
+		.previous-edition {
+			margin: 2.5rem 0 0;
+		}
+
+		.previous-edition a {
+			margin-inline-start: 0.5rem;
+		}
+
+		@media (max-width: 640px) {
+			.page {
+				padding: 1.5rem 1rem 3rem;
+			}
+
+			.details-list div {
+				grid-template-columns: 1fr;
+			}
+
+			.publication {
+				flex-direction: column;
+				gap: 0.75rem;
+			}
+		}
+
+		@media (prefers-color-scheme: dark) {
+			.page {
+				color: #e5e7eb;
+			}
+
+			a {
+				color: #a5b4fc;
+			}
+
+			a:hover {
+				color: #c7d2fe;
+			}
+
+			.event-hero {
+				background: linear-gradient(135deg, #312e81, #4338ca);
+			}
+
+			.details-list div {
+				border-color: #374151;
+			}
+		}
+	</style>
+</Layout>
