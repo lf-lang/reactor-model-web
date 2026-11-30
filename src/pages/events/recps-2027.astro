@@ -61,8 +61,8 @@ const codeOfConductUrl = 'https://www.springernature.com/gp/authors/book-authors
 		<section class="content-section alt">
 			<h2><span aria-hidden="true">📣</span> Call for Contributions</h2>
 			<p>
-				We welcome full and short papers on reactive cyber-physical systems.
-				Authors of either type of paper may also propose a demonstration.
+				We welcome full papers, short papers, and demonstrations on reactive cyber-physical systems.
+				Demonstrations can be submitted on their own.
 			</p>
 		</section>
 
@@ -70,54 +70,80 @@ const codeOfConductUrl = 'https://www.springernature.com/gp/authors/book-authors
 			<h2><span aria-hidden="true">📋</span> Topics of Interest</h2>
 			<div class="card-block two-cols">
 				<ul>
-					<li>Cyber-physical production systems and smart manufacturing</li>
-					<li>Safety-critical and distributed CPS</li>
-					<li>Real-time scheduling, coordination, and deterministic execution</li>
-					<li>Simulation, co-simulation, and digital twins</li>
+					<li>Cyber-physical production systems (CPPS)</li>
+					<li>Safety-critical CPS</li>
+					<li>Distributed CPS</li>
+					<li>Real-time scheduling and coordination</li>
+					<li>Simulation of CPS</li>
+					<li>Digital twins</li>
+					<li>Verification and testing of CPS</li>
 				</ul>
 				<ul>
-					<li>Verification, testing, integration, and deployment</li>
-					<li>AI and machine learning for autonomous CPS, including foundation models</li>
-					<li>Human-in-the-loop CPS and interaction through large language models</li>
+					<li>Predictability and determinism of CPS</li>
+					<li>Integration &amp; deployment of CPS</li>
+					<li>AI/ML-driven autonomous CPS</li>
+					<li>Modeling and simulation of human-in-the-loop CPS</li>
+					<li>CPS-human interaction via large language models (LLMs)</li>
+					<li>Foundation model-based CPS</li>
 				</ul>
 			</div>
 		</section>
 
 		<section class="content-section">
 			<h2><span aria-hidden="true">📝</span> Submission Guidelines</h2>
+			<p>
+				Page counts include references and appendices. Prepare submissions using
+				<a href={authorResourcesUrl}>Springer’s computer-science proceedings LaTeX or Word templates</a>.
+				Prepare research papers in English and follow the
+				<a href={authorInstructionsUrl}>Springer author instructions (PDF)</a> and the
+				<a href={codeOfConductUrl}>Springer Nature Code of Conduct for Book Authors</a>.
+			</p>
 
 			<div class="card-block">
-				<h3>Research Papers</h3>
-				<ul>
-					<li><strong>Full papers (12 pages or more)</strong> present mature research contributions.</li>
-					<li><strong>Short papers (6–11 pages)</strong> present substantive, self-contained work of narrower scope.</li>
-				</ul>
-				<p>
-					Page counts include references and appendices. Prepare proceedings papers in English using
-					<a href={authorResourcesUrl}>Springer’s computer-science proceedings LaTeX or Word templates</a>.
-					Follow the <a href={authorInstructionsUrl}>Springer author instructions (PDF)</a>.
-					Authors must follow the <a href={codeOfConductUrl}>Springer Nature Code of Conduct for Book Authors</a>.
-				</p>
+				<h3>Full Papers</h3>
+				<p><strong>12 pages or more.</strong> Full papers present mature research contributions.</p>
 			</div>
 
 			<div class="card-block">
-				<h3>Optional Demonstrations</h3>
+				<h3>Short Papers</h3>
+				<p><strong>6–11 pages.</strong> Short papers present substantive, self-contained work of narrower scope.</p>
+			</div>
+
+			<div class="card-block">
+				<h3>Demonstrations (Demo Abstracts)</h3>
 				<p>
-					Authors of full and short papers may request an opportunity to demonstrate a tool, system, or application related to their paper.
-					When submitting your paper, briefly describe what attendees will see and any equipment, space, power, or network access you will need.
-					The chairs will schedule demonstrations accompanying accepted papers based on feasibility and available time.
-					Requesting a demonstration does not affect the paper acceptance decision. No separate demo abstract is required.
+					We invite demonstrations of tools, prototypes, and applications for reactive cyber-physical systems.
+					To submit a demonstration, select <strong>Short Paper</strong> and begin the title with
+					<strong><code>Demo Abstract:</code></strong> (for example,
+					<em>Demo Abstract: A Hardware-in-the-Loop Testbed for Reactive Controllers</em>).
+					Use the same Springer template and length as a short paper: <strong>6–11 pages total</strong>,
+					including references and appendices.
+				</p>
+				<p>
+					Describe the system, its relevance to reactive CPS, and what attendees will see or be able to try.
+					Within the page limit, you may use up to two pages for the demonstration plan and setup requirements.
+					Please identify what you will bring and what you need the organizers to provide, such as table space,
+					power, a display, or network access. A brief setup description is sufficient for a laptop-only demo.
+				</p>
+				<p>
+					Selected teams will demonstrate their work and answer questions during the demo session.
+					No separate oral talk is required.
+					<strong>Demo abstracts are considered for demonstration only and will not be published in the Springer CCIS proceedings.</strong>
 				</p>
 			</div>
 
 			<div class="card-block">
 				<h3>Review Process</h3>
 				<p>
-					Full and short papers undergo single-blind peer review, with at least three independent reviews
-					per manuscript. Conflicted reviewers and organizers are recused from evaluation and decisions
-					on the affected submission.
+					Full and short research papers considered for the proceedings undergo single-blind peer review,
+					with at least three independent reviews per manuscript. Conflicted reviewers and organizers are
+					recused from evaluation and decisions on the affected submission.
 				</p>
-				<p><strong>Submission website: TBD — details will be announced.</strong></p>
+				<p>
+					Submissions with the <code>Demo Abstract:</code> title prefix are considered for relevance to
+					reactive CPS, what attendees can learn from the demonstration, and feasibility.
+				</p>
+				<p><strong>Submission website: TBD.</strong></p>
 			</div>
 		</section>
 
@@ -136,10 +162,11 @@ const codeOfConductUrl = 'https://www.springernature.com/gp/authors/book-authors
 					<p>
 						Springer Nature has accepted the ReCPS 2027 proceedings for publication in
 						<a href={ccisUrl}>Communications in Computer and Information Science (CCIS)</a>.
-						Accepted full and short papers must be presented at the workshop.
+						The proceedings include accepted full and short research papers, which must be presented at the workshop.
+						A <code>Demo Abstract:</code> submission through the Short Paper route is considered for the demo session only.
 					</p>
 					<p>
-						For each accepted paper, submit the final source files and the matching PDF. Mark one
+						For each accepted research paper, submit the final source files and the matching PDF. Mark one
 						corresponding author and include their email in the paper header. That author must sign
 						the applicable Springer license to publish by hand on behalf of all authors. The
 						organizers will provide the form with the final submission instructions.
