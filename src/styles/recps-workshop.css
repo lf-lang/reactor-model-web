@@ -1,0 +1,251 @@
+.workshop-page {
+	max-width: 960px;
+	margin: 0 auto;
+	padding: 3rem 1.5rem 4rem;
+	font-family: 'Mulish', 'Avenir Next', 'Avenir', system-ui, sans-serif;
+	line-height: 1.6;
+	color: #111827;
+}
+
+:where(.workshop-page) .back-link {
+	margin: 0 0 1rem;
+	font-size: 0.95rem;
+}
+
+:where(.workshop-page) .back-link a {
+	color: #6b7280;
+	text-decoration: none;
+}
+
+:where(.workshop-page) .back-link a:hover {
+	color: #4338ca;
+	text-decoration: underline;
+}
+
+:where(.workshop-page) .hero {
+	margin-bottom: 2.5rem;
+}
+
+:where(.workshop-page) .event-hero {
+	background: linear-gradient(135deg, #4338ca, #4f46e5);
+	color: white;
+	padding: 3rem 1.5rem;
+	border-radius: 0.75rem;
+	text-align: center;
+}
+
+:where(.workshop-page) .event-badge {
+	display: inline-block;
+	padding: 0.25rem 1rem;
+	border-radius: 1.25rem;
+	font-size: 0.85rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	margin-bottom: 1rem;
+	background-color: #3730a3;
+}
+
+:where(.workshop-page) .event-badge.workshop-id {
+	background-color: #047857;
+}
+
+:where(.workshop-page) .event-hero h1 {
+	font-size: clamp(1.75rem, 2.5vw + 1rem, 2.5rem);
+	margin: 0 0 0.5rem;
+}
+
+:where(.workshop-page) .hero-subtitle {
+	max-width: 700px;
+	margin: 0 auto 1.5rem;
+	font-size: 1.15rem;
+}
+
+:where(.workshop-page) .event-meta {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.5rem 1.5rem;
+	font-size: 1rem;
+}
+
+:where(.workshop-page) .hero-link {
+	color: inherit;
+	text-decoration: underline;
+}
+
+:where(.workshop-page) .content-section {
+	margin: 2.5rem 0;
+}
+
+:where(.workshop-page) .content-section.alt {
+	background: #f9fafb;
+	padding: 1.5rem;
+	border-radius: 0.5rem;
+	margin-inline: -1.5rem;
+}
+
+:where(.workshop-page) .content-section h2 {
+	font-size: 1.35rem;
+	margin: 0 0 1rem;
+}
+
+:where(.workshop-page) .content-section h3 {
+	font-size: 1.15rem;
+	margin: 1.5rem 0 0.75rem;
+}
+
+:where(.workshop-page) .card-block h3,
+:where(.workshop-page) .card-block h4 {
+	margin: 0 0 0.5rem;
+}
+
+:where(.workshop-page) .card-block h4 {
+	font-size: 1.05rem;
+}
+
+:where(.workshop-page) .content-section :is(p, ul) {
+	margin: 0 0 0.75rem;
+	color: #374151;
+}
+
+:where(.workshop-page) .content-section a:not(.btn) {
+	color: #4338ca;
+	text-underline-offset: 0.15em;
+}
+
+:where(.workshop-page) .card-block {
+	background: #fff;
+	border: 1px solid #e5e7eb;
+	border-radius: 0.5rem;
+	padding: 1.25rem 1.5rem;
+	margin: 1rem 0;
+}
+
+:where(.workshop-page) .card-block.two-cols {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1.5rem;
+}
+
+:where(.workshop-page) .content-section :is(.organizers-list, .dates-list) {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+:where(.workshop-page) :is(.organizers-list, .dates-list) li {
+	padding: 0.5rem 0;
+	border-bottom: 1px solid #e5e7eb;
+}
+
+:where(.workshop-page) :is(.organizers-list, .dates-list) li:last-child {
+	border-bottom: 0;
+}
+
+:where(.workshop-page) .content-section.cta-section {
+	text-align: center;
+	margin-top: 3rem;
+}
+
+:where(.workshop-page) .cta-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 1rem;
+	margin-top: 1.5rem;
+}
+
+:where(.workshop-page) .btn {
+	display: inline-block;
+	padding: 0.75rem 1.5rem;
+	border-radius: 0.5rem;
+	font-weight: 500;
+	text-decoration: none;
+	transition: background-color 0.15s, color 0.15s;
+}
+
+:where(.workshop-page) .btn-primary {
+	background: #4f46e5;
+	color: #fff;
+	border: 1px solid #818cf8;
+}
+
+:where(.workshop-page) .btn-primary:hover {
+	background: #4338ca;
+}
+
+:where(.workshop-page) .btn-secondary {
+	background: #fff;
+	color: #374151;
+	border: 1px solid #e5e7eb;
+}
+
+:where(.workshop-page) .btn-secondary:hover {
+	background: #f9fafb;
+	border-color: #6366f1;
+	color: #4338ca;
+}
+
+@media (max-width: 640px) {
+	.workshop-page {
+		padding-top: 1.5rem;
+	}
+
+	:where(.workshop-page) .event-hero {
+		padding: 2rem 1rem;
+	}
+
+	:where(.workshop-page) .card-block.two-cols {
+		grid-template-columns: 1fr;
+		gap: 0;
+	}
+}
+
+@media (prefers-color-scheme: dark) {
+	.workshop-page {
+		color: #e5e7eb;
+	}
+
+	:where(.workshop-page) .back-link a {
+		color: #9ca3af;
+	}
+
+	:where(.workshop-page) .back-link a:hover,
+	:where(.workshop-page) .content-section a:not(.btn) {
+		color: #a5b4fc;
+	}
+
+	:where(.workshop-page) .event-hero {
+		background: linear-gradient(135deg, #312e81, #4338ca);
+	}
+
+	:where(.workshop-page) .content-section.alt {
+		background: rgba(30, 41, 59, 0.5);
+	}
+
+	:where(.workshop-page) .content-section :is(p, ul) {
+		color: #d1d5db;
+	}
+
+	:where(.workshop-page) .card-block {
+		background: rgba(15, 23, 42, 0.8);
+		border-color: #1f2937;
+	}
+
+	:where(.workshop-page) :is(.organizers-list, .dates-list) li {
+		border-color: #374151;
+	}
+
+	:where(.workshop-page) .btn-secondary {
+		background: rgba(15, 23, 42, 0.9);
+		color: #e5e7eb;
+		border-color: #374151;
+	}
+
+	:where(.workshop-page) .btn-secondary:hover {
+		background: rgba(30, 41, 59, 0.9);
+		border-color: #6366f1;
+		color: #a5b4fc;
+	}
+}

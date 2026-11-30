@@ -1,0 +1,326 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import '../../styles/recps-workshop.css';
+
+const dateUrl = 'https://www.date-conference.com/';
+const lfUrl = 'https://www.lf-lang.org/';
+const ccisUrl = 'https://link.springer.com/series/7899';
+const authorResourcesUrl = 'https://link.springer.com/series/558/information-for-authors-and-editors';
+const authorInstructionsUrl = 'https://cms-resources.apps.public.k8s.springernature.io/springer-cms/rest/v1/content/27852130/data/Instructions%20for%20Authors%20PDF';
+const codeOfConductUrl = 'https://www.springernature.com/gp/authors/book-authors-code-of-conduct';
+---
+
+<Layout
+	title="ReCPS 2027 at DATE — Reactor Model of Computation"
+	description="ReCPS 2027 explores the design, simulation, and coordination of reactive cyber-physical systems. DATE workshop W05, March 24, 2027, in Dresden, Germany."
+	canonical={new URL('/events/recps-2027/', Astro.site)}
+>
+	<div class="workshop-page" id="recps-2027">
+		<p class="back-link"><a href="/events/">← Events</a></p>
+
+		<header class="hero event-hero">
+			<span class="event-badge workshop-id">Upcoming Event</span>
+			<h1>Reactive CPS (ReCPS 2027)</h1>
+			<p class="hero-subtitle">
+				Workshop on Reactive Cyber-Physical Systems – Design, Simulation, and Coordination
+			</p>
+			<div class="event-meta">
+				<span>
+					<span aria-hidden="true">📅</span>
+					<time datetime="2027-03-24">Wednesday, March 24, 2027</time> ·
+					<span class="workshop-time"><time datetime="2027-03-24T14:00:00+01:00">14:00</time>–<time datetime="2027-03-24T18:00:00+01:00">18:00</time> CET (UTC+01:00)</span>
+				</span>
+				<span><span aria-hidden="true">📍</span> Dresden, Germany</span>
+				<span><span aria-hidden="true">🎯</span> Co-located with <a class="hero-link" href={dateUrl}>DATE 2027</a></span>
+			</div>
+		</header>
+
+		<section class="content-section">
+			<h2>About the Workshop</h2>
+			<p>
+				ReCPS brings researchers and practitioners together to design, model, simulate, analyze, and
+				verify cyber-physical systems (CPS) that interact with their environments in real time.
+				The workshop explores how the <a href="/">reactor model of computation</a>,
+				<a href={lfUrl}>Lingua Franca</a>, and related approaches can make concurrent systems more
+				predictable and easier to compose.
+			</p>
+		</section>
+
+		<section class="content-section alt">
+			<h2><span aria-hidden="true">📅</span> Important Dates</h2>
+			<div class="card-block">
+				<ul class="dates-list" role="list">
+					<li><strong><time datetime="2027-02-01">February 1, 2027</time>:</strong> Paper submission deadline</li>
+					<li><strong><time datetime="2027-02-22">February 22, 2027</time>:</strong> Notification of acceptance</li>
+					<li><strong><time datetime="2027-03-08">March 8, 2027</time>:</strong> Final papers due</li>
+					<li><strong><time datetime="2027-03-24">March 24, 2027</time>, 2:00–6:00 pm (14:00–18:00 CET):</strong> Workshop at DATE 2027, Dresden, Germany</li>
+				</ul>
+			</div>
+		</section>
+
+		<section class="content-section alt">
+			<h2><span aria-hidden="true">📣</span> Call for Contributions</h2>
+			<p>
+				We welcome full papers, short papers, and demonstrations on reactive cyber-physical systems.
+				Demonstrations can be submitted on their own.
+			</p>
+		</section>
+
+		<section class="content-section">
+			<h2><span aria-hidden="true">📋</span> Topics of Interest</h2>
+			<div class="card-block two-cols">
+				<ul>
+					<li>Cyber-physical production systems (CPPS)</li>
+					<li>Safety-critical CPS</li>
+					<li>Distributed CPS</li>
+					<li>Real-time scheduling and coordination</li>
+					<li>Simulation of CPS</li>
+					<li>Digital twins</li>
+					<li>Verification and testing of CPS</li>
+				</ul>
+				<ul>
+					<li>Predictability and determinism of CPS</li>
+					<li>Integration &amp; deployment of CPS</li>
+					<li>AI/ML-driven autonomous CPS</li>
+					<li>Modeling and simulation of human-in-the-loop CPS</li>
+					<li>CPS-human interaction via large language models (LLMs)</li>
+					<li>Foundation model-based CPS</li>
+				</ul>
+			</div>
+		</section>
+
+		<section class="content-section">
+			<h2><span aria-hidden="true">📝</span> Submission Guidelines</h2>
+			<p>
+				Page counts include references and appendices. Prepare submissions using
+				<a href={authorResourcesUrl}>Springer’s computer-science proceedings LaTeX or Word templates</a>.
+				Prepare research papers in English and follow the
+				<a href={authorInstructionsUrl}>Springer author instructions (PDF)</a> and the
+				<a href={codeOfConductUrl}>Springer Nature Code of Conduct for Book Authors</a>.
+			</p>
+
+			<div class="card-block">
+				<h3>Full Papers</h3>
+				<p><strong>12 pages or more.</strong> Full papers present mature research contributions.</p>
+			</div>
+
+			<div class="card-block">
+				<h3>Short Papers</h3>
+				<p><strong>6–11 pages.</strong> Short papers present substantive, self-contained work of narrower scope.</p>
+			</div>
+
+			<div class="card-block">
+				<h3>Demonstrations (Demo Abstracts)</h3>
+				<p>
+					We invite demonstrations of tools, prototypes, and applications for reactive cyber-physical systems.
+					To submit a demonstration, select <strong>Short Paper</strong> and begin the title with
+					<strong><code>Demo Abstract:</code></strong> (for example,
+					<em>Demo Abstract: A Hardware-in-the-Loop Testbed for Reactive Controllers</em>).
+					Use the same Springer template and length as a short paper: <strong>6–11 pages total</strong>,
+					including references and appendices.
+				</p>
+				<p>
+					Describe the system, its relevance to reactive CPS, and what attendees will see or be able to try.
+					Within the page limit, you may use up to two pages for the demonstration plan and setup requirements.
+					Please identify what you will bring and what you need the organizers to provide, such as table space,
+					power, a display, or network access. A brief setup description is sufficient for a laptop-only demo.
+				</p>
+				<p>
+					Selected teams will demonstrate their work and answer questions during the demo session.
+					No separate oral talk is required.
+					<strong>Demo abstracts are considered for demonstration only and will not be published in the Springer CCIS proceedings.</strong>
+				</p>
+			</div>
+
+			<div class="card-block">
+				<h3>Review Process</h3>
+				<p>
+					Full and short research papers considered for the proceedings undergo single-blind peer review,
+					with at least three independent reviews per manuscript. Conflicted reviewers and organizers are
+					recused from evaluation and decisions on the affected submission.
+				</p>
+				<p>
+					Submissions with the <code>Demo Abstract:</code> title prefix are considered for relevance to
+					reactive CPS, what attendees can learn from the demonstration, and feasibility.
+				</p>
+				<p><strong>Submission website: TBD.</strong></p>
+			</div>
+		</section>
+
+		<section class="content-section alt">
+			<h2><span aria-hidden="true">📄</span> Publication</h2>
+			<div class="card-block publication">
+				<img
+					class="ccis-logo"
+					src="/images/recps-2027/ccis-logo.png"
+					width="862"
+					height="727"
+					loading="lazy"
+					alt="Springer CCIS logo"
+				/>
+				<div>
+					<p>
+						Springer Nature has accepted the ReCPS 2027 proceedings for publication in
+						<a href={ccisUrl}>Communications in Computer and Information Science (CCIS)</a>.
+						The proceedings include accepted full and short research papers, which must be presented at the workshop.
+						A <code>Demo Abstract:</code> submission through the Short Paper route is considered for the demo session only.
+					</p>
+					<p>
+						For each accepted research paper, submit the final source files and the matching PDF. Mark one
+						corresponding author and include their email in the paper header. That author must sign
+						the applicable Springer license to publish by hand on behalf of all authors. The
+						organizers will provide the form with the final submission instructions.
+					</p>
+					<p>
+						We encourage authors to provide alternative text for figures. Springer will prepare it
+						when needed and ask the corresponding author to check it during proofing.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="content-section">
+			<h2>Workshop Program</h2>
+			<p>The detailed program, speakers, room, and registration information will be announced.</p>
+		</section>
+
+		<section class="content-section alt">
+			<h2><span aria-hidden="true">👥</span> Organizers</h2>
+			<div class="card-block">
+				<ul class="organizers-list" role="list">
+					<li><strong>General Chair</strong> · Hokeun Kim (Arizona State University, United States) · <a href="mailto:hokeun@asu.edu">hokeun@asu.edu</a></li>
+					<li><strong>Program Chair</strong> · Sebastiano Gaiardelli (Technical University of Munich, Germany) · <a href="mailto:sebastiano.gaiardelli@tum.de">sebastiano.gaiardelli@tum.de</a></li>
+				</ul>
+			</div>
+		</section>
+
+		<section class="content-section">
+			<h2><span aria-hidden="true">📋</span> Program Committee</h2>
+			<p>The program committee will be announced.</p>
+		</section>
+
+		<section class="content-section cta-section">
+			<h2>Related Resources</h2>
+			<div class="cta-buttons">
+				<a class="btn btn-primary" href={dateUrl}>DATE 2027 Conference</a>
+				<a class="btn btn-secondary" href={lfUrl}>Lingua Franca</a>
+				<a class="btn btn-secondary" href="/events/recps-2026/">ReCPS 2026 at DATE in Verona</a>
+			</div>
+		</section>
+	</div>
+
+	<style>
+		.workshop-time {
+			white-space: nowrap;
+		}
+
+		.organizers-list a {
+			overflow-wrap: anywhere;
+		}
+
+		.publication {
+			display: flex;
+			align-items: flex-start;
+			gap: 1.5rem;
+		}
+
+		.ccis-logo {
+			flex-shrink: 0;
+			width: 7rem;
+			height: auto;
+			border-radius: 0.25rem;
+		}
+
+		@media (max-width: 640px) {
+			.publication {
+				flex-direction: column;
+				gap: 0.75rem;
+			}
+		}
+
+		@media print {
+			:global(body:has(#recps-2027)) {
+				background: none;
+			}
+
+			:global(body:has(#recps-2027) .site-nav),
+			.back-link {
+				display: none;
+			}
+
+			.workshop-page {
+				color-scheme: light;
+				color: #111827;
+				padding: 0;
+			}
+
+			.event-hero {
+				background: none;
+				border: 1px solid #9ca3af;
+				color: inherit;
+				padding: 1rem;
+				margin-bottom: 1.25rem;
+				break-inside: avoid;
+			}
+
+			.event-badge.workshop-id,
+			.content-section.alt,
+			.card-block,
+			.cta-section .btn {
+				background: none;
+			}
+
+			.event-badge.workshop-id {
+				border: 1px solid #9ca3af;
+			}
+
+			.content-section,
+			.content-section.cta-section {
+				margin: 1.25rem 0;
+			}
+
+			.content-section.alt {
+				padding: 0;
+			}
+
+			.content-section :is(h2, h3) {
+				margin-bottom: 0.5rem;
+				break-after: avoid;
+			}
+
+			.content-section :is(p, ul) {
+				color: inherit;
+			}
+
+			.content-section a,
+			.cta-section .btn {
+				color: #312e81;
+			}
+
+			.card-block {
+				margin: 0.5rem 0;
+				padding: 0.75rem 1rem;
+				break-inside: avoid;
+			}
+
+			.publication {
+				display: flow-root;
+			}
+
+			.ccis-logo {
+				float: left;
+				width: 4rem;
+				margin: 0 0.75rem 0.5rem 0;
+			}
+
+			.cta-buttons {
+				margin-top: 0.5rem;
+				gap: 0.5rem;
+			}
+
+			.cta-section .btn {
+				padding: 0.25rem 0.5rem;
+			}
+		}
+	</style>
+</Layout>

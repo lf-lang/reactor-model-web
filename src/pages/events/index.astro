@@ -1,10 +1,28 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 
+interface WorkshopEvent {
+  title: string;
+  date: string;
+  location: string;
+  description: string;
+  link: string;
+  internal?: boolean;
+}
+
 const today = new Date();
 const isUpcoming = (date: string) => new Date(date + 'T12:00:00') >= today;
 
-const recpsWorkshops = [
+const recpsWorkshops: WorkshopEvent[] = [
+  {
+    title: "ReCPS 2027: Workshop on Reactive Cyber-Physical Systems",
+    date: "2027-03-24",
+    location: "Dresden, Germany (DATE 2027, W05)",
+    description:
+      "Workshop on Reactive Cyber-Physical Systems – Design, Simulation, and Coordination, co-located with DATE 2027.",
+    link: "/events/recps-2027/",
+    internal: true,
+  },
   {
     title: "ReCPS: Workshop on Reactive Cyber-Physical Systems",
     date: "2026-04-20",
@@ -16,7 +34,7 @@ const recpsWorkshops = [
   },
 ];
 
-const tcrsWorkshops = [
+const tcrsWorkshops: WorkshopEvent[] = [
   {
     title: "TCRS '26: Time-Centric Reactive Software",
     date: "2026-10-08",
@@ -268,7 +286,7 @@ const upcomingEvents = [...recpsWorkshops, ...tcrsWorkshops].filter(e => isUpcom
 		.event-cta {
 			font-size: 0.9rem;
 			font-weight: 500;
-			color: #6366f1;
+			color: #4338ca;
 		}
 
 		.event-link:hover .event-cta {
