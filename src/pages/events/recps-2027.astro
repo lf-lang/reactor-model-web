@@ -15,7 +15,7 @@ const codeOfConductUrl = 'https://www.springernature.com/gp/authors/book-authors
 	description="ReCPS 2027 explores the design, simulation, and coordination of reactive cyber-physical systems. DATE workshop W05, March 24, 2027, in Dresden, Germany."
 	canonical={new URL('/events/recps-2027/', Astro.site)}
 >
-	<div class="workshop-page">
+	<div class="workshop-page" id="recps-2027">
 		<p class="back-link"><a href="/events/">← Events</a></p>
 
 		<header class="hero event-hero">
@@ -44,45 +44,6 @@ const codeOfConductUrl = 'https://www.springernature.com/gp/authors/book-authors
 				<a href={lfUrl}>Lingua Franca</a>, and related approaches can make concurrent systems more
 				predictable and easier to compose.
 			</p>
-
-			<h3>Workshop Programme</h3>
-			<p>The detailed programme, speakers, room, and registration information will be announced.</p>
-		</section>
-
-		<section class="content-section alt">
-			<h2><span aria-hidden="true">👥</span> Organizers</h2>
-			<div class="card-block">
-				<ul class="organizers-list" role="list">
-					<li><strong>General Chair</strong> · Hokeun Kim (Arizona State University, United States) · <a href="mailto:hokeun@asu.edu">hokeun@asu.edu</a></li>
-					<li><strong>Program Chair</strong> · Sebastiano Gaiardelli (Technical University of Munich, Germany) · <a href="mailto:sebastiano.gaiardelli@tum.de">sebastiano.gaiardelli@tum.de</a></li>
-				</ul>
-			</div>
-		</section>
-
-		<section class="content-section">
-			<h2><span aria-hidden="true">📋</span> Program Committee</h2>
-			<p>Proposed members</p>
-			<div class="card-block">
-				<ul class="committee-list">
-					<li>David Broman, KTH Royal Institute of Technology, Sweden</li>
-					<li>Friederike Bruns, University of Oldenburg, Germany</li>
-					<li>Jeronimo Castrillon, TU Dresden, Germany</li>
-					<li>Samarjit Chakraborty, UNC Chapel Hill, United States</li>
-					<li>Enrico Fraccaroli, University of Verona, Italy</li>
-					<li>Franco Fummi, University of Verona, Italy</li>
-					<li>Alain Girault, INRIA – Grenoble, France</li>
-					<li>Christoph Grimm, Technical University Kaiserslautern, Germany</li>
-					<li>Chadlia Jerad, University of Manouba, Tunisia</li>
-					<li>Edward A. Lee, UC Berkeley, United States</li>
-					<li>Pierluigi Nuzzo, UC Berkeley, United States</li>
-					<li>Frank Oppenheimer, OFFIS, Germany</li>
-					<li>Hiren Patel, University of Waterloo, Canada</li>
-					<li>Graziano Pravadelli, University of Verona, Italy</li>
-					<li>Francesco Paladino, UC Berkeley, United States</li>
-					<li>Martin Schoeberl, Technical University of Denmark, Denmark</li>
-					<li>Sara Vinco, Polytechnic of Turin, Italy</li>
-				</ul>
-			</div>
 		</section>
 
 		<section class="content-section alt">
@@ -99,7 +60,10 @@ const codeOfConductUrl = 'https://www.springernature.com/gp/authors/book-authors
 
 		<section class="content-section alt">
 			<h2><span aria-hidden="true">📣</span> Call for Contributions</h2>
-			<p>We welcome original research and demonstrations on reactive cyber-physical systems.</p>
+			<p>
+				We welcome full and short papers on reactive cyber-physical systems.
+				Authors of either type of paper may also propose a demonstration.
+			</p>
 		</section>
 
 		<section class="content-section">
@@ -137,8 +101,13 @@ const codeOfConductUrl = 'https://www.springernature.com/gp/authors/book-authors
 			</div>
 
 			<div class="card-block">
-				<h3>Demo Abstracts</h3>
-				<p>Demo abstracts are reviewed for presentation at the workshop only. Format and length will be announced.</p>
+				<h3>Optional Demonstrations</h3>
+				<p>
+					Authors of full and short papers may request an opportunity to demonstrate a tool, system, or application related to their paper.
+					When submitting your paper, briefly describe what attendees will see and any equipment, space, power, or network access you will need.
+					The chairs will schedule demonstrations accompanying accepted papers based on feasibility and available time.
+					Requesting a demonstration does not affect the paper acceptance decision. No separate demo abstract is required.
+				</p>
 			</div>
 
 			<div class="card-block">
@@ -183,6 +152,26 @@ const codeOfConductUrl = 'https://www.springernature.com/gp/authors/book-authors
 			</div>
 		</section>
 
+		<section class="content-section">
+			<h2>Workshop Program</h2>
+			<p>The detailed program, speakers, room, and registration information will be announced.</p>
+		</section>
+
+		<section class="content-section alt">
+			<h2><span aria-hidden="true">👥</span> Organizers</h2>
+			<div class="card-block">
+				<ul class="organizers-list" role="list">
+					<li><strong>General Chair</strong> · Hokeun Kim (Arizona State University, United States) · <a href="mailto:hokeun@asu.edu">hokeun@asu.edu</a></li>
+					<li><strong>Program Chair</strong> · Sebastiano Gaiardelli (Technical University of Munich, Germany) · <a href="mailto:sebastiano.gaiardelli@tum.de">sebastiano.gaiardelli@tum.de</a></li>
+				</ul>
+			</div>
+		</section>
+
+		<section class="content-section">
+			<h2><span aria-hidden="true">📋</span> Program Committee</h2>
+			<p>The program committee will be announced.</p>
+		</section>
+
 		<section class="content-section cta-section">
 			<h2>Related Resources</h2>
 			<div class="cta-buttons">
@@ -196,10 +185,6 @@ const codeOfConductUrl = 'https://www.springernature.com/gp/authors/book-authors
 	<style>
 		.workshop-time {
 			white-space: nowrap;
-		}
-
-		.card-block > .committee-list {
-			margin-bottom: 0;
 		}
 
 		.organizers-list a {
@@ -223,6 +208,91 @@ const codeOfConductUrl = 'https://www.springernature.com/gp/authors/book-authors
 			.publication {
 				flex-direction: column;
 				gap: 0.75rem;
+			}
+		}
+
+		@media print {
+			:global(body:has(#recps-2027)) {
+				background: none;
+			}
+
+			:global(body:has(#recps-2027) .site-nav),
+			.back-link {
+				display: none;
+			}
+
+			.workshop-page {
+				color-scheme: light;
+				color: #111827;
+				padding: 0;
+			}
+
+			.event-hero {
+				background: none;
+				border: 1px solid #9ca3af;
+				color: inherit;
+				padding: 1rem;
+				margin-bottom: 1.25rem;
+				break-inside: avoid;
+			}
+
+			.event-badge.workshop-id,
+			.content-section.alt,
+			.card-block,
+			.cta-section .btn {
+				background: none;
+			}
+
+			.event-badge.workshop-id {
+				border: 1px solid #9ca3af;
+			}
+
+			.content-section,
+			.content-section.cta-section {
+				margin: 1.25rem 0;
+			}
+
+			.content-section.alt {
+				padding: 0;
+			}
+
+			.content-section :is(h2, h3) {
+				margin-bottom: 0.5rem;
+				break-after: avoid;
+			}
+
+			.content-section :is(p, ul) {
+				color: inherit;
+			}
+
+			.content-section a,
+			.cta-section .btn {
+				color: #312e81;
+			}
+
+			.card-block {
+				margin: 0.5rem 0;
+				padding: 0.75rem 1rem;
+				break-inside: avoid;
+			}
+
+			.publication {
+				display: flow-root;
+			}
+
+			.ccis-logo {
+				float: left;
+				width: 4rem;
+				margin: 0 0.75rem 0.5rem 0;
+			}
+
+			.cta-buttons {
+				margin-top: 0.5rem;
+				gap: 0.5rem;
+			}
+
+			.cta-section .btn {
+				padding: 0.25rem 0.5rem;
 			}
 		}
 	</style>
