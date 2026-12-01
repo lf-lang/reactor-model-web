@@ -181,7 +181,33 @@ const codeOfConductUrl = 'https://www.springernature.com/gp/authors/book-authors
 
 		<section class="content-section">
 			<h2>Workshop Program</h2>
-			<p>The detailed program, speakers, room, and registration information will be announced.</p>
+			<div class="card-block">
+				<h3>Keynote</h3>
+				<p><strong>Marten Lohstroh</strong> · Co-founder and CEO of Xronos</p>
+				<p><em>Beyond the Human Programmer: Rethinking Tools for Reactive Systems</em></p>
+				<div class="keynote-speaker">
+					<img
+						class="keynote-headshot"
+						src="/images/recps-2027/marten-lohstroh.jpg"
+						width="650"
+						height="650"
+						loading="lazy"
+						alt="Portrait of Marten Lohstroh"
+					/>
+					<p>
+						<strong>Speaker Bio</strong><br />
+						Marten Lohstroh is the Co-founder and CEO of Xronos, a spin-off company building safe, deterministic
+						platforms for cyber-physical systems, robotics, industrial automation, and edge AI. He invented the
+						reactor-oriented programming paradigm, which underpins both Xronos and the open-source coordination
+						language Lingua Franca, a foundational focus of the ReCPS workshop, making concurrent and distributed
+						real-time systems more predictable and easier to compose. Before founding Xronos, Marten co-led the
+						Lingua Franca project while serving as an Assistant Researcher at UC Berkeley's iCyPhy Research Center.
+						He holds a Ph.D. in Computer Science from UC Berkeley (2020) and B.S. and M.S. degrees from the
+						University of Amsterdam.
+					</p>
+				</div>
+			</div>
+			<p>The full workshop schedule, room, and registration information will be announced.</p>
 		</section>
 
 		<section class="content-section alt">
@@ -218,21 +244,28 @@ const codeOfConductUrl = 'https://www.springernature.com/gp/authors/book-authors
 			overflow-wrap: anywhere;
 		}
 
-		.publication {
+		.publication,
+		.keynote-speaker {
 			display: flex;
 			align-items: flex-start;
 			gap: 1.5rem;
 		}
 
-		.ccis-logo {
+		.ccis-logo,
+		.keynote-headshot {
 			flex-shrink: 0;
 			width: 7rem;
 			height: auto;
 			border-radius: 0.25rem;
 		}
 
+		.keynote-speaker p {
+			margin: 0;
+		}
+
 		@media (max-width: 640px) {
-			.publication {
+			.publication,
+			.keynote-speaker {
 				flex-direction: column;
 				gap: 0.75rem;
 			}
@@ -303,11 +336,13 @@ const codeOfConductUrl = 'https://www.springernature.com/gp/authors/book-authors
 				break-inside: avoid;
 			}
 
-			.publication {
+			.publication,
+			.keynote-speaker {
 				display: flow-root;
 			}
 
-			.ccis-logo {
+			.ccis-logo,
+			.keynote-headshot {
 				float: left;
 				width: 4rem;
 				margin: 0 0.75rem 0.5rem 0;
