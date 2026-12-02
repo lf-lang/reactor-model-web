@@ -8,6 +8,8 @@ const ccisUrl = 'https://link.springer.com/series/7899';
 const authorResourcesUrl = 'https://link.springer.com/series/558/information-for-authors-and-editors';
 const authorInstructionsUrl = 'https://cms-resources.apps.public.k8s.springernature.io/springer-cms/rest/v1/content/27852130/data/Instructions%20for%20Authors%20PDF';
 const codeOfConductUrl = 'https://www.springernature.com/gp/authors/book-authors-code-of-conduct';
+const HK_HOME_URL = 'https://hokeun.github.io/';
+const SG_HOME_URL = 'https://sbgaia.github.io/';
 ---
 
 <Layout
@@ -181,15 +183,40 @@ const codeOfConductUrl = 'https://www.springernature.com/gp/authors/book-authors
 
 		<section class="content-section">
 			<h2>Workshop Program</h2>
-			<p>The detailed program, speakers, room, and registration information will be announced.</p>
+			<div class="card-block">
+				<h3>Keynote</h3>
+				<p><strong>Marten Lohstroh</strong> · Co-founder and CEO of Xronos</p>
+				<p><em>Beyond the Human Programmer: What Matters When Agents Build Reactive Systems</em></p>
+				<div class="keynote-speaker">
+					<img
+						class="keynote-headshot"
+						src="/images/recps-2027/marten-lohstroh.jpg"
+						width="650"
+						height="650"
+						loading="lazy"
+						alt="Portrait of Marten Lohstroh"
+					/>
+					<p>
+						<strong>Speaker Bio</strong><br />
+						Marten Lohstroh is co-founder and CEO of Xronos, a UC Berkeley spin-off building a deterministic
+						runtime and SDK for automotive and robotics control software. His Ph.D. research in Computer Science at
+						UC Berkeley (2020) developed reactors, a deterministic model of concurrent computation for reactive
+						systems that forms the formal basis of both Xronos and the open-source coordination language Lingua
+						Franca, which he created together with Prof. Edward A. Lee. As a postdoctoral researcher and
+						Assistant Researcher at the iCyPhy Research Center, he co-led the Lingua Franca project and was
+						one of its principal developers. He holds B.S. and M.S. degrees from the University of Amsterdam.
+					</p>
+				</div>
+			</div>
+			<p>The full workshop schedule, room, and registration information will be announced.</p>
 		</section>
 
 		<section class="content-section alt">
 			<h2><span aria-hidden="true">👥</span> Organizers</h2>
 			<div class="card-block">
 				<ul class="organizers-list" role="list">
-					<li><strong>General Chair</strong> · Hokeun Kim (Arizona State University, United States) · <a href="mailto:hokeun@asu.edu">hokeun@asu.edu</a></li>
-					<li><strong>Program Chair</strong> · Sebastiano Gaiardelli (Technical University of Munich, Germany) · <a href="mailto:sebastiano.gaiardelli@tum.de">sebastiano.gaiardelli@tum.de</a></li>
+					<li><strong>General Chair</strong> · <a href={HK_HOME_URL} target="_blank" rel="noopener noreferrer">Hokeun Kim</a> (Arizona State University, United States) · <a href="mailto:hokeun@asu.edu">hokeun@asu.edu</a></li>
+					<li><strong>Program Chair</strong> · <a href={SG_HOME_URL} target="_blank" rel="noopener noreferrer">Sebastiano Gaiardelli</a> (Technical University of Munich, Germany) · <a href="mailto:sebastiano.gaiardelli@tum.de">sebastiano.gaiardelli@tum.de</a></li>
 				</ul>
 			</div>
 		</section>
@@ -218,21 +245,28 @@ const codeOfConductUrl = 'https://www.springernature.com/gp/authors/book-authors
 			overflow-wrap: anywhere;
 		}
 
-		.publication {
+		.publication,
+		.keynote-speaker {
 			display: flex;
 			align-items: flex-start;
 			gap: 1.5rem;
 		}
 
-		.ccis-logo {
+		.ccis-logo,
+		.keynote-headshot {
 			flex-shrink: 0;
 			width: 7rem;
 			height: auto;
 			border-radius: 0.25rem;
 		}
 
+		.keynote-speaker p {
+			margin: 0;
+		}
+
 		@media (max-width: 640px) {
-			.publication {
+			.publication,
+			.keynote-speaker {
 				flex-direction: column;
 				gap: 0.75rem;
 			}
@@ -303,11 +337,13 @@ const codeOfConductUrl = 'https://www.springernature.com/gp/authors/book-authors
 				break-inside: avoid;
 			}
 
-			.publication {
+			.publication,
+			.keynote-speaker {
 				display: flow-root;
 			}
 
-			.ccis-logo {
+			.ccis-logo,
+			.keynote-headshot {
 				float: left;
 				width: 4rem;
 				margin: 0 0.75rem 0.5rem 0;
