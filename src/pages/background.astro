@@ -69,31 +69,15 @@ const LF_RESEARCH_URL = 'https://lf-lang.org/research';
 
 				<h3>Causal reactivity</h3>
 				<figure class="diagram">
-					<svg viewBox="0 0 420 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diag-a-title">
+					<svg id="diagram-a" viewBox="0 0 420 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diag-a-title">
 						<title id="diag-a-title">A reactor with input ports, output ports, and reactions inside.</title>
-						<defs>
-							<marker id="arrow-a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
-								<path d="M0,0 L10,5 L0,10 z" fill="var(--d-stroke)" />
-							</marker>
-						</defs>
-						<rect x="70" y="40" width="280" height="140" rx="8" fill="none" stroke="var(--d-stroke)" stroke-width="1.5" />
-						<text x="210" y="32" text-anchor="middle" font-size="13" font-style="italic" fill="var(--d-text)">Reactor</text>
-						<polygon points="145,62 255,62 275,82 255,102 145,102" fill="none" stroke="var(--d-stroke)" stroke-width="1.5" />
-						<text x="200" y="86" text-anchor="middle" font-size="11" fill="var(--d-text)">reaction 1</text>
-						<polygon points="145,118 255,118 275,138 255,158 145,158" fill="none" stroke="var(--d-stroke)" stroke-width="1.5" />
-						<text x="200" y="142" text-anchor="middle" font-size="11" fill="var(--d-text)">reaction 2</text>
-						<polygon points="60,76 60,88 76,82" fill="var(--d-accent)" />
-						<text x="54" y="86" text-anchor="end" font-size="10" fill="var(--d-text)">in1</text>
-						<polygon points="60,132 60,144 76,138" fill="var(--d-accent)" />
-						<text x="54" y="142" text-anchor="end" font-size="10" fill="var(--d-text)">in2</text>
-						<polygon points="344,76 344,88 360,82" fill="var(--d-accent)" />
-						<text x="366" y="86" text-anchor="start" font-size="10" fill="var(--d-text)">out1</text>
-						<polygon points="344,132 344,144 360,138" fill="var(--d-accent)" />
-						<text x="366" y="142" text-anchor="start" font-size="10" fill="var(--d-text)">out2</text>
-						<line x1="78" y1="82" x2="145" y2="82" stroke="var(--d-stroke)" stroke-width="1.2" stroke-dasharray="2,3" />
-						<line x1="78" y1="138" x2="145" y2="138" stroke="var(--d-stroke)" stroke-width="1.2" stroke-dasharray="2,3" />
-						<line x1="275" y1="82" x2="344" y2="82" stroke="var(--d-stroke)" stroke-width="1.2" stroke-dasharray="2,3" />
-						<line x1="275" y1="138" x2="344" y2="138" stroke="var(--d-stroke)" stroke-width="1.2" stroke-dasharray="2,3" />
+						<g id="rc-shapes-a"></g>
+						<text x="200" y="86" text-anchor="middle" font-size="13" fill="var(--d-ink)">reaction 1</text>
+						<text x="200" y="142" text-anchor="middle" font-size="13" fill="var(--d-ink)">reaction 2</text>
+						<text x="64" y="86" text-anchor="end" font-size="10" fill="var(--d-ink)">in1</text>
+						<text x="64" y="142" text-anchor="end" font-size="10" fill="var(--d-ink)">in2</text>
+						<text x="372" y="86" text-anchor="start" font-size="10" fill="var(--d-ink)">out1</text>
+						<text x="372" y="142" text-anchor="start" font-size="10" fill="var(--d-ink)">out2</text>
 					</svg>
 					<figcaption>A reactor encapsulates reactions and state, communicating with its surroundings only through ports.</figcaption>
 				</figure>
@@ -183,25 +167,13 @@ const LF_RESEARCH_URL = 'https://lf-lang.org/research';
 
 				<h3>Composition</h3>
 				<figure class="diagram">
-					<svg viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diag-c-title">
+					<svg id="diagram-c" viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diag-c-title">
 						<title id="diag-c-title">A parent reactor contains two child reactors with their ports wired together.</title>
-						<rect x="40" y="50" width="440" height="190" rx="10" fill="none" stroke="var(--d-stroke)" stroke-width="1.5" />
-						<text x="260" y="42" text-anchor="middle" font-size="13" font-style="italic" fill="var(--d-text)">Parent reactor</text>
-						<rect x="100" y="105" width="140" height="80" rx="6" fill="none" stroke="var(--d-stroke)" stroke-width="1.5" />
-						<text x="170" y="150" text-anchor="middle" font-size="13" font-style="italic" fill="var(--d-text)">A</text>
-						<rect x="280" y="105" width="140" height="80" rx="6" fill="none" stroke="var(--d-stroke)" stroke-width="1.5" />
-						<text x="350" y="150" text-anchor="middle" font-size="13" font-style="italic" fill="var(--d-text)">B</text>
-						<polygon points="30,139 30,151 46,145" fill="var(--d-accent)" />
-						<text x="22" y="149" text-anchor="end" font-size="10" fill="var(--d-text)">in</text>
-						<polygon points="474,139 474,151 490,145" fill="var(--d-accent)" />
-						<text x="498" y="149" text-anchor="start" font-size="10" fill="var(--d-text)">out</text>
-						<polygon points="94,140 94,150 104,145" fill="var(--d-accent)" />
-						<polygon points="236,140 236,150 246,145" fill="var(--d-accent)" />
-						<polygon points="274,140 274,150 284,145" fill="var(--d-accent)" />
-						<polygon points="414,140 414,150 424,145" fill="var(--d-accent)" />
-						<line x1="48" y1="145" x2="92" y2="145" stroke="var(--d-stroke)" stroke-width="1.5" />
-						<line x1="248" y1="145" x2="272" y2="145" stroke="var(--d-stroke)" stroke-width="1.5" />
-						<line x1="426" y1="145" x2="472" y2="145" stroke="var(--d-stroke)" stroke-width="1.5" />
+						<g id="rc-shapes-c"></g>
+						<text x="170" y="151" text-anchor="middle" font-size="16" font-style="italic" fill="var(--d-ink)">A</text>
+						<text x="350" y="151" text-anchor="middle" font-size="16" font-style="italic" fill="var(--d-ink)">B</text>
+						<text x="32" y="149" text-anchor="end" font-size="12" fill="var(--d-ink)">in</text>
+						<text x="504" y="149" text-anchor="start" font-size="12" fill="var(--d-ink)">out</text>
 					</svg>
 					<figcaption>A reactor's ports can be wired to its children's ports, and children's ports to one another.</figcaption>
 				</figure>
@@ -358,6 +330,7 @@ const LF_RESEARCH_URL = 'https://lf-lang.org/research';
 			--d-text: #1f2937;
 			--d-muted: #9ca3af;
 			--d-caption: #6b7280;
+			--d-ink: #1f2937;
 			margin: 1.75rem auto;
 		}
 
@@ -403,7 +376,78 @@ const LF_RESEARCH_URL = 'https://lf-lang.org/research';
 				--d-text: #f3f4f6;
 				--d-muted: #6b7280;
 				--d-caption: #9ca3af;
+				--d-ink: #e5e7eb;
 			}
 		}
 	</style>
+
+	<script>
+		import rough from 'roughjs';
+
+		function inkColor(el: Element): string {
+			return getComputedStyle(el).getPropertyValue('--d-ink').trim() || '#1f2937';
+		}
+
+		function sketchDiagramA() {
+			const svg = document.getElementById('diagram-a');
+			const g = document.getElementById('rc-shapes-a');
+			if (!svg || !g) return;
+
+			while (g.firstChild) g.removeChild(g.firstChild);
+
+			const ink = inkColor(svg);
+			const stroke = { stroke: ink, strokeWidth: 1.8, roughness: 2, bowing: 1.5, seed: 41 };
+			const filled = { ...stroke, fill: ink, fillStyle: 'solid' };
+			const dashed = { ...stroke, strokeLineDash: [2, 3] };
+
+			const rc = rough.svg(svg);
+
+			g.appendChild(rc.rectangle(70, 40, 280, 140, stroke));
+			g.appendChild(rc.polygon([[145, 62], [255, 62], [275, 82], [255, 102], [145, 102]], stroke));
+			g.appendChild(rc.polygon([[145, 118], [255, 118], [275, 138], [255, 158], [145, 158]], stroke));
+			g.appendChild(rc.polygon([[70, 76], [70, 88], [86, 82]], filled));
+			g.appendChild(rc.polygon([[70, 132], [70, 144], [86, 138]], filled));
+			g.appendChild(rc.polygon([[350, 76], [350, 88], [366, 82]], filled));
+			g.appendChild(rc.polygon([[350, 132], [350, 144], [366, 138]], filled));
+			g.appendChild(rc.line(86, 82, 145, 82, dashed));
+			g.appendChild(rc.line(86, 138, 145, 138, dashed));
+			g.appendChild(rc.line(275, 82, 350, 82, dashed));
+			g.appendChild(rc.line(275, 138, 350, 138, dashed));
+		}
+
+		function sketchDiagramC() {
+			const svg = document.getElementById('diagram-c');
+			const g = document.getElementById('rc-shapes-c');
+			if (!svg || !g) return;
+
+			while (g.firstChild) g.removeChild(g.firstChild);
+
+			const ink = inkColor(svg);
+			const stroke = { stroke: ink, strokeWidth: 1.8, roughness: 2, bowing: 1.5, seed: 73 };
+			const filled = { ...stroke, fill: ink, fillStyle: 'solid' };
+
+			const rc = rough.svg(svg);
+
+			g.appendChild(rc.rectangle(40, 50, 440, 190, stroke));
+			g.appendChild(rc.rectangle(100, 105, 140, 80, stroke));
+			g.appendChild(rc.rectangle(280, 105, 140, 80, stroke));
+			g.appendChild(rc.polygon([[40, 139], [40, 151], [56, 145]], filled));
+			g.appendChild(rc.polygon([[480, 139], [480, 151], [496, 145]], filled));
+			g.appendChild(rc.polygon([[100, 140], [100, 150], [110, 145]], filled));
+			g.appendChild(rc.polygon([[240, 140], [240, 150], [250, 145]], filled));
+			g.appendChild(rc.polygon([[280, 140], [280, 150], [290, 145]], filled));
+			g.appendChild(rc.polygon([[420, 140], [420, 150], [430, 145]], filled));
+			g.appendChild(rc.line(56, 145, 100, 145, stroke));
+			g.appendChild(rc.line(250, 145, 280, 145, stroke));
+			g.appendChild(rc.line(430, 145, 480, 145, stroke));
+		}
+
+		function sketchAll() {
+			sketchDiagramA();
+			sketchDiagramC();
+		}
+
+		sketchAll();
+		window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sketchAll);
+	</script>
 </Layout>
