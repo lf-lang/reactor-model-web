@@ -4,7 +4,7 @@ The Reactor Model logo (the five-vertex stylized "R") was designed by Marten Loh
 
 **Copyright © 2026 Marten Lohstroh. All rights reserved.**
 
-The logo files — `public/reactor-logo.svg` (the canonical SVG, which is also used as the favicon) and all inline copies under `src/` — are **not** covered by the BSD 3-Clause license that applies to the rest of this repository. They are subject to the terms below.
+The logo files — `public/reactor-logo.svg` (the canonical SVG), `public/favicon.svg` (the same logo with a margin, served as the favicon), and all inline copies under `src/` — are **not** covered by the BSD 3-Clause license that applies to the rest of this repository. They are subject to the terms below.
 
 ## What you may do
 
